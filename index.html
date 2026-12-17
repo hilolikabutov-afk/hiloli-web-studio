@@ -239,18 +239,18 @@
           </a>
         </div>
         </div>
-        <form id="brief">
+        <form id="brief" action="https://formspree.io/f/xzegvnne" method="POST">
           <label for="name" data-i="name">Ваше имя
           </label>
-          <input id="name" required maxlength="100" autocomplete="name">
+          <input id="name" name="name" required maxlength="100" autocomplete="name">
           <label for="reply" data-i="reply">Контакт для связи
           </label>
-          <input id="reply" required maxlength="200" autocomplete="off">
+          <input id="reply" name="contact" required maxlength="200" autocomplete="off">
           <label for="message" data-i="message">Расскажите о проекте
           </label>
-          <textarea id="message" rows="4" required maxlength="2000">
+          <textarea id="message" name="message" rows="4" required maxlength="2000">
           </textarea><div class="brief-actions"><button class="button primary" type="submit">Оставить заявку</button><button class="button brief-whatsapp" id="briefWhatsApp" type="button">Написать в WhatsApp</button></div>
-          <small>Заявка подготовится для отправки в WhatsApp. Нажмите «Отправить» в чате, чтобы мы получили сообщение.
+          <small>Нажмите «Оставить заявку» — сообщение придёт на почту. Или отправьте его через WhatsApp.
           </small>
           <output id="formStatus" aria-live="polite">
           </output>

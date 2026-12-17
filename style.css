@@ -1454,3 +1454,4 @@ html[data-theme=light] .scene-glow {
     min-width: 0;
   }
 }
+.brief-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.brief-actions .button{flex:1 1 190px;cursor:pointer}.brief-whatsapp{color:#fff;background:linear-gradient(112deg,#0a9f74,#087fdd);border:1px solid #58d6b088;box-shadow:inset 0 1px 1px #ffffff5c,0 8px 28px #087fdd30}.brief-whatsapp:hover{box-shadow:0 8px 30px #16b88455}.brief-actions .button:disabled{opacity:.65;cursor:wait;transform:none}#formStatus{display:block;margin-top:12px;color:var(--blue);font-size:14px;line-height:1.5}
