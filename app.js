@@ -95,7 +95,7 @@ const projects=[
  {name:'Шириниҳои Шафоат',host:'hiloli-fabric',img:'fabric',color:'#e58da5'},
  {name:'MERVE',host:'hiloli-resto',img:'merve',color:'#e7ac59'},
  {name:'DentaNur',host:'hiloli-denta-demo',img:'denta',extension:'png',color:'#65ceff'},
- {name:'COFFEE LUXE',host:'hiloli-coffee-demo',img:'coffee',color:'#d4a76d'},
+ {name:'Аромат Coffee',url:'https://coffee-luxe.netlify.app/',img:'coffee-luxe',color:'#b67f52'},
  {name:'SCISSORS',url:'https://barber-shoptj.netlify.app/',img:'barber',color:'#c7a44c'}];
 
 const cases = [
@@ -105,7 +105,7 @@ const cases = [
   [3,'Представить продукцию семьям и оптовым покупателям.|Маҳсулотро ба оилаҳо ва харидорони яклухт муаррифӣ кардан.|Present the products to families and wholesale buyers.','Разделили сладости по категориям и добавили раздел для партнёров.|Шириниҳоро гурӯҳбандӣ карда, бахше барои шарикон илова кардем.|Grouped sweets by category and added a section for partners.','Семьи могут выбрать угощение, партнёры — обсудить поставки.|Оилаҳо метавонанд ширинӣ интихоб кунанд ва шарикон таҳвилро баррасӣ кунанд.|Families can choose treats and partners can discuss supply.'],
   [1,'Передать атмосферу ресторана до визита.|Фазои тарабхонаро пеш аз ташриф нишон додан.|Give guests a feel for the restaurant before they visit.','Объединили презентацию кухни и меню на одной странице.|Муаррифии таомҳо ва менюро дар як саҳифа ҷой додем.|Brought the story of the cuisine and the menu onto one page.','Гости могут заранее решить, что попробовать.|Меҳмонон метавонанд пешакӣ таом интихоб кунанд.|Guests can plan what to try before arriving.'],
   [3,'Упростить первый контакт со стоматологией.|Тамосро бо дармонгоҳи дандон осон кардан.|Make it easy to contact a dental clinic.','Собрали блок услуг и вынесли кнопку записи на первый экран.|Хизматҳоро ҷамъ карда, тугмаи сабти қабулро дар экрани аввал гузоштем.|Grouped services and put the booking button on the first screen.','Пациенту сразу видно, как записаться и куда позвонить.|Бемор зуд мебинад, ки чӣ тавр ба қабул сабт шавад ё занг занад.|Patients quickly find the booking option and phone number.'],
-  [1,'Познакомить гостей с кофейней и напитками.|Меҳмононро бо қаҳвахона ва нӯшокиҳо шинос кардан.|Introduce the coffee shop and its drinks.','Связали меню, галерею и контакты короткой навигацией.|Меню, аксҳо ва тамосро бо пайвандҳои зуд пайваст кардем.|Added quick links to the menu, gallery and contact details.','Можно посмотреть интерьер и выбрать напиток с телефона.|Аз телефон толорро дида, нӯшокӣ интихоб кардан мумкин аст.|Guests can explore the interior and choose a drink on their phone.'],
+  [1,'Передать атмосферу кофейни и помочь гостям спланировать визит.|Фазои қаҳвахонаро нишон додан ва ба меҳмонон дар нақшаи ташриф кумак кардан.|Show the café’s atmosphere and help guests plan a visit.','Добавили меню с категориями, галерею интерьера и кнопку бронирования столика.|Меню бо гурӯҳҳо, аксҳои дохили қаҳвахона ва тугмаи фармоиши мизро илова кардем.|Added a menu with categories, an interior gallery and a table reservation button.','С телефона можно посмотреть меню, оценить интерьер и перейти к бронированию.|Аз телефон меню ва дохили қаҳвахонаро дида, ба фармоиши миз гузаштан мумкин аст.|Guests can browse the menu, see the interior and start a reservation on their phone.'],
   [3,'Представить барбершоп и упростить запись на стрижку.|Барбершопро муаррифӣ карда, сабти навбатро осон кардан.|Showcase the barbershop and make it easy to book a haircut.','Собрали услуги и цены, мастеров и галерею работ. Кнопку записи вынесли на первый экран.|Хизматҳо, нархҳо, устоҳо ва намунаи корҳоро ҷамъ кардем. Тугмаи сабт дар экрани аввал ҷойгир аст.|Brought together services, pricing, barbers and a gallery, with a booking button on the first screen.','Гость может сравнить услуги, посмотреть работы мастеров и перейти к записи с телефона.|Меҳмон метавонад хизматҳоро муқоиса кунад, кори устоҳоро бинад ва аз телефон ба сабти навбат гузарад.|Visitors can compare services, browse the barbers’ work and start booking from their phone.']
 ];
 
@@ -119,7 +119,7 @@ const showcaseColors = {
   fabric: ['#ffb696', '#ffefc5'],
   merve: ['#ff8ba7', '#ffa698'],
   denta: ['#85ebfb', '#99baff'],
-  coffee: ['#efb785', '#ffd2a9'],
+  'coffee-luxe': ['#e9b37d', '#fbe0a9'],
   barber: ['#e9bf59', '#e9d9aa']
 };
 const hero = $('#home');
