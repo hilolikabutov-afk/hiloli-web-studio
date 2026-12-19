@@ -95,7 +95,8 @@ const projects=[
  {name:'Шириниҳои Шафоат',host:'hiloli-fabric',img:'fabric',color:'#e58da5'},
  {name:'MERVE',host:'hiloli-resto',img:'merve',color:'#e7ac59'},
  {name:'DentaNur',host:'hiloli-denta-demo',img:'denta',extension:'png',color:'#65ceff'},
- {name:'COFFEE LUXE',host:'hiloli-coffee-demo',img:'coffee',color:'#d4a76d'}];
+ {name:'COFFEE LUXE',host:'hiloli-coffee-demo',img:'coffee',color:'#d4a76d'},
+ {name:'SCISSORS',url:'https://barber-shoptj.netlify.app/',img:'barber',color:'#c7a44c'}];
 
 const cases = [
   [2,'Показать характер коллекции сумок.|Сабки маҷмуаи сумкаҳоро нишон додан.|Show the character of the handbag collection.','Связали каждый цвет со своей стихией и вынесли коллекцию на первый экран.|Ҳар рангро бо як унсур пайваст карда, маҷмуаро дар экрани аввал нишон додем.|Paired each colour with an element and featured the collection on the first screen.','Оттенки можно сравнить до перехода к покупкам.|Рангҳоро пеш аз харид муқоиса кардан мумкин аст.|Shoppers can compare colours before browsing products.'],
@@ -104,10 +105,11 @@ const cases = [
   [3,'Представить продукцию семьям и оптовым покупателям.|Маҳсулотро ба оилаҳо ва харидорони яклухт муаррифӣ кардан.|Present the products to families and wholesale buyers.','Разделили сладости по категориям и добавили раздел для партнёров.|Шириниҳоро гурӯҳбандӣ карда, бахше барои шарикон илова кардем.|Grouped sweets by category and added a section for partners.','Семьи могут выбрать угощение, партнёры — обсудить поставки.|Оилаҳо метавонанд ширинӣ интихоб кунанд ва шарикон таҳвилро баррасӣ кунанд.|Families can choose treats and partners can discuss supply.'],
   [1,'Передать атмосферу ресторана до визита.|Фазои тарабхонаро пеш аз ташриф нишон додан.|Give guests a feel for the restaurant before they visit.','Объединили презентацию кухни и меню на одной странице.|Муаррифии таомҳо ва менюро дар як саҳифа ҷой додем.|Brought the story of the cuisine and the menu onto one page.','Гости могут заранее решить, что попробовать.|Меҳмонон метавонанд пешакӣ таом интихоб кунанд.|Guests can plan what to try before arriving.'],
   [3,'Упростить первый контакт со стоматологией.|Тамосро бо дармонгоҳи дандон осон кардан.|Make it easy to contact a dental clinic.','Собрали блок услуг и вынесли кнопку записи на первый экран.|Хизматҳоро ҷамъ карда, тугмаи сабти қабулро дар экрани аввал гузоштем.|Grouped services and put the booking button on the first screen.','Пациенту сразу видно, как записаться и куда позвонить.|Бемор зуд мебинад, ки чӣ тавр ба қабул сабт шавад ё занг занад.|Patients quickly find the booking option and phone number.'],
-  [1,'Познакомить гостей с кофейней и напитками.|Меҳмононро бо қаҳвахона ва нӯшокиҳо шинос кардан.|Introduce the coffee shop and its drinks.','Связали меню, галерею и контакты короткой навигацией.|Меню, аксҳо ва тамосро бо пайвандҳои зуд пайваст кардем.|Added quick links to the menu, gallery and contact details.','Можно посмотреть интерьер и выбрать напиток с телефона.|Аз телефон толорро дида, нӯшокӣ интихоб кардан мумкин аст.|Guests can explore the interior and choose a drink on their phone.']
+  [1,'Познакомить гостей с кофейней и напитками.|Меҳмононро бо қаҳвахона ва нӯшокиҳо шинос кардан.|Introduce the coffee shop and its drinks.','Связали меню, галерею и контакты короткой навигацией.|Меню, аксҳо ва тамосро бо пайвандҳои зуд пайваст кардем.|Added quick links to the menu, gallery and contact details.','Можно посмотреть интерьер и выбрать напиток с телефона.|Аз телефон толорро дида, нӯшокӣ интихоб кардан мумкин аст.|Guests can explore the interior and choose a drink on their phone.'],
+  [3,'Представить барбершоп и упростить запись на стрижку.|Барбершопро муаррифӣ карда, сабти навбатро осон кардан.|Showcase the barbershop and make it easy to book a haircut.','Собрали услуги и цены, мастеров и галерею работ. Кнопку записи вынесли на первый экран.|Хизматҳо, нархҳо, устоҳо ва намунаи корҳоро ҷамъ кардем. Тугмаи сабт дар экрани аввал ҷойгир аст.|Brought together services, pricing, barbers and a gallery, with a booking button on the first screen.','Гость может сравнить услуги, посмотреть работы мастеров и перейти к записи с телефона.|Меҳмон метавонад хизматҳоро муқоиса кунад, кори устоҳоро бинад ва аз телефон ба сабти навбат гузарад.|Visitors can compare services, browse the barbers’ work and start booking from their phone.']
 ];
 
-const projectURL = project => 'https://' + project.host + '.netlify.app/';
+const projectURL = project => project.url ?? 'https://' + project.host + '.netlify.app/';
 const desktopImage = project => 'assets/' + project.img + (project.img === 'denta' ? '.png' : '.webp');
 
 const showcaseColors = {
@@ -117,7 +119,8 @@ const showcaseColors = {
   fabric: ['#ffb696', '#ffefc5'],
   merve: ['#ff8ba7', '#ffa698'],
   denta: ['#85ebfb', '#99baff'],
-  coffee: ['#efb785', '#ffd2a9']
+  coffee: ['#efb785', '#ffd2a9'],
+  barber: ['#e9bf59', '#e9d9aa']
 };
 const hero = $('#home');
 const slideScreen = $('.screen-view');
@@ -177,6 +180,8 @@ function updateSlide() {
   $('#screen').href = projectURL(project);
   $('#current').textContent = project.name;
   $('#number').textContent = String(slide + 1).padStart(2, '0');
+  $('#projectTotal').textContent = String(projects.length).padStart(2, '0');
+  $('#projectCount').textContent = projects.length + '+';
   sceneLayers.forEach(layers => layers.forEach((layer, index) => {
     layer.classList.toggle('is-active', index === slide);
   }));
