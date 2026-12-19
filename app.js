@@ -1,53 +1,398 @@
 'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const words={
- skip:['К содержанию','Ба муҳтаво','Skip to content'],home:['Главная','Асосӣ','Home'],services:['Услуги','Хизматҳо','Services'],work:['Проекты','Лоиҳаҳо','Projects'],about:['О нас','Дар бораи мо','About'],contact:['Контакты','Тамос','Contact'],dark:['Тёмная','Торик','Dark'],light:['Светлая','Равшан','Light'],auto:['Авто','Авто','Auto'],order:['Заказать сайт','Фармоиши сомона','Start a project'],kicker:['НЕЗАВИСИМАЯ ВЕБ-СТУДИЯ · ДУШАНБЕ','ВЕБ-СТУДИЯИ МУСТАҚИЛ · ДУШАНБЕ','INDEPENDENT WEB STUDIO · DUSHANBE'],headline:['Создаём сайты,','Сомонаҳое месозем,','We build websites'],headline2:['которые впечатляют.','ки таассурот мебахшанд.','that make an impact.'],intro:['Дизайн, разработка и интерактивные технологии для бизнеса. Превращаем идеи в цифровые продукты, которые хочется исследовать.','Дизайн, барномасозӣ ва технологияҳои интерактивӣ барои тиҷорат. Ғояҳоро ба маҳсулоти рақамии ҷолиб табдил медиҳем.','Design, development and interactive technology for business. We turn ideas into digital experiences worth exploring.'],see:['Смотреть работы ↓','Дидани корҳо ↓','Explore our work ↓'],note:['Индивидуальный дизайн · Адаптивность · Чистый код','Дизайни инфиродӣ · Мутобиқшавӣ · Коди тоза','Bespoke design · Responsive layouts · Clean code'],dev:['Разработка','Барномасозӣ','Development'],motion:['Дизайн','Дизайн','Design'],adapt:['Адаптивность','Мутобиқшавӣ','Responsive'],live:['Сайт','Сомона','Website'],demoCount:['сайтов в портфолио','сомона дар портфолио','portfolio websites'],languages:['языка интерфейса','забони интерфейс','interface languages'],teamCount:['разработчика в команде','барномасоз дар даста','developers in the team'],ideas:['пространство для идей','фазо барои ғояҳо','room for ideas'],servicesTitle:['Цифровые решения.\nБез шаблонного подхода.','Ҳалли рақамӣ.\nБо равиши инфиродӣ.','Digital solutions.\nNever ordinary.'],servicesDesc:['От первой идеи до готового сайта — продумываем дизайн, логику и каждую деталь интерфейса.','Аз ғоя то сомонаи тайёр — дизайн, мантиқ ва ҳар ҷузъиёти интерфейсро меандешем.','From first idea to finished website, we consider design, logic and every interface detail.'],workTitle:['Не просто обещания.\nПосмотрите сами.','На танҳо ваъда.\nХудатон бубинед.','Beyond promises.\nSee for yourself.'],workDesc:['Семь сайтов в разных направлениях. Откройте сайт и оцените дизайн в действии.','Ҳафт сомона дар самтҳои гуногун. Сомонаро кушоед ва дизайнро арзёбӣ кунед.','Seven websites across different industries. Open a site and experience the design yourself.'],aboutTitle:['Два разработчика.\nОдна большая идея.','Ду барномасоз.\nЯк ғояи бузург.','Two developers.\nOne big idea.'],aboutDesc:['SomonDigital — независимая команда из Таджикистана. Соединяем эстетику, удобство и технологии, чтобы сделать интернет лучше для вашего бизнеса.','SomonDigital — дастаи мустақил аз Тоҷикистон. Зебоӣ, қулайӣ ва технологияро барои тиҷорати шумо муттаҳид мекунем.','SomonDigital is an independent team from Tajikistan. We combine aesthetics, usability and technology for your business.'],values:['Что важно для нас','Барои мо чӣ муҳим аст','What matters to us'],process:['Как мы работаем','Чӣ гуна кор мекунем','How we work'],estimate:['Калькулятор','Ҳисобкунак','Estimator'],calcTitle:['Сколько стоит ваш сайт?','Сомонаи шумо чанд пул аст?','What could your site cost?'],calcDesc:['Выберите формат и дополнительные функции. Расчёт ориентировочный и не является публичной офертой.','Навъ ва имкониятҳои иловагиро интихоб кунед. Нарх тахминӣ аст.','Choose a format and extra features. This is an indicative estimate, not a binding offer.'],kind:['Тип сайта','Навъи сомона','Website type'],landing:['Лендинг','Сомонаи яксаҳифа','Landing page'],corporate:['Корпоративный сайт','Сомонаи ширкат','Business website'],shop:['Интернет-магазин','Мағозаи онлайн','Online store'],multi:['Мультиязычность','Бисёрзабонӣ','Multilingual'],animation:['Расширенные анимации','Аниматсияҳои пешрафта','Advanced motion'],from:['Ориентир от','Тахминан аз','Estimate from'],discuss:['Обсудить стоимость','Муҳокимаи нарх','Discuss estimate'],faqTitle:['Частые вопросы.','Саволҳои маъмул.','Frequently asked questions.'],faqDesc:['Всё важное перед началом проекта.','Ҳамаи маълумоти муҳим пеш аз оғоз.','What to know before getting started.'],contactTitle:['Давайте создадим\nчто-то особенное.','Биёед чизи\nмахсус созем.','Let’s create\nsomething special.'],contactDesc:['Расскажите о своей идее. Подготовьте краткое описание проекта, чтобы начать обсуждение.','Дар бораи ғояи худ нақл кунед. Барои оғози муҳокима тавсифи лоиҳаро омода кунед.','Tell us about your idea. Prepare a short project brief to start the conversation.'],location:['Душанбе, Таджикистан · Работаем онлайн','Душанбе, Тоҷикистон · Кори онлайн','Dushanbe, Tajikistan · Working remotely'],name:['Ваше имя','Номи шумо','Your name'],reply:['Контакт для связи','Тамос барои алоқа','Contact details'],message:['Расскажите о проекте','Дар бораи лоиҳа нависед','Tell us about the project'],download:['Скачать бриф','Боргирии бриф','Download brief'],formNote:['Заявка сохраняется в файл на вашем устройстве. Отправка пока не подключена.','Дархост дар файли дастгоҳи шумо сабт мешавад. Ирсол ҳоло пайваст нест.','Your brief is saved to a file on your device. Online submission is not connected.'],footDesc:['Дизайн. Разработка. Цифровые решения.','Дизайн. Барномасозӣ. Ҳалли рақамӣ.','Design. Development. Digital solutions.'],nav:['Навигация','Роҳнамо','Navigation'],client:['Клиентам','Ба мизоҷон','For clients'],privacy:['Конфиденциальность','Махфият','Privacy'],top:['Наверх','Ба боло','Back to top'],concept:['Портфолио студии','Портфолиои студия','Studio portfolio'],all:['Все','Ҳама','All'],commerce:['Интернет-магазины','Мағозаҳои онлайн','E-commerce'],food:['Рестораны и кафе','Тарабхона ва қаҳвахона','Food & drink'],health:['Медицина','Тиб','Healthcare'],business:['Бизнес','Тиҷорат','Business'],details:['Подробнее','Муфассал','Details'],preview:['Превью недоступно','Пешнамоиш дастрас нест','Preview unavailable'],demo:['Сайт','Сомона','Website'],partial:['Локальное превью: часть внешних изображений не загрузилась.','Пешнамоиши маҳаллӣ: баъзе тасвирҳо бор нашуданд.','Local preview: some external images did not load.'],local:['Превью из локальных материалов.','Пешнамоиш аз маводи маҳаллӣ.','Preview from local project materials.'],provided:['Скриншот предоставлен владельцем.','Скриншот аз соҳиби сомона.','Screenshot supplied by the owner.'],missing:['Оригинальный скриншот пока недоступен. Откройте опубликованную версию.','Скриншоти аслӣ ҳоло дастрас нест. Сомонаи нашршударо кушоед.','Original screenshot is not available yet. Open the live website.'],saved:['Бриф подготовлен. Передайте файл студии для обсуждения.','Бриф омода шуд. Файлро барои муҳокима ба студия диҳед.','Brief prepared. Share the file with the studio to discuss your project.'],privacyBody:['Эта версия сохраняет только выбранный язык и тему в браузере. Бриф формируется локально, данные не отправляются на сервер. Внешние сайты открываются отдельно.','Ин версия танҳо забон ва мавзӯъро дар браузер нигоҳ медорад. Бриф маҳаллӣ сохта мешавад ва ба сервер ирсол намешавад. Сомонаҳои беруна ҷудо кушода мешаванд.','This version stores only language and theme preferences in the browser. The brief is generated locally; no data is sent to a server. External websites open separately.'],pause:['Приостановить слайды','Таваққуфи слайдҳо','Pause slideshow'],resume:['Продолжить слайды','Идомаи слайдҳо','Resume slideshow']};
-const projects=[
- {name:'VELORA',host:'hiloli-sumka',type:'commerce',img:'velora',color:'#ff4357',rgb:'255,67,87',desc:['Кинематографический магазин сумок','Мағозаи сумкаҳо бо услуби синамоӣ','Cinematic handbag store'],source:'local'},
- {name:'FLOREA',host:'hiloli-florea',type:'commerce',img:'florea',color:'#ef8db7',rgb:'239,141,183',desc:['Цветочный бутик и каталог букетов','Дӯкони гул ва феҳристи гулдастаҳо','Floral boutique and bouquet catalog'],source:'local'},
- {name:'AURUM JEWELS',host:'hiloli-uvelir',type:'commerce',img:'aurum',color:'#e8b56d',rgb:'232,181,109',desc:['Премиальный ювелирный магазин','Мағозаи ҷавоҳироти премиум','Premium jewelry storefront'],source:'local'},
- {name:'Шириниҳои Шафоат',host:'hiloli-fabric',type:'food',img:'fabric',color:'#e58da5',rgb:'229,141,165',desc:['Сайт кондитерской фабрики','Сомонаи фабрикаи қаннодӣ','Confectionery factory website'],source:'provided'},
- {name:'MERVE',host:'hiloli-resto',type:'food',img:'merve',color:'#e7ac59',rgb:'231,172,89',desc:['Ресторан и презентация меню','Тарабхона ва муаррифии меню','Restaurant and menu presentation'],source:'partial'},
- {name:'DentaNur',host:'hiloli-denta-demo',type:'health',img:'denta',extension:'png',color:'#65ceff',rgb:'101,206,255',desc:['Сайт стоматологии','Сомонаи дандонпизишкӣ','Dental clinic website'],source:'provided'},
- {name:'COFFEE LUXE',host:'hiloli-coffee-demo',type:'food',img:'coffee',color:'#d4a76d',rgb:'212,167,109',desc:['Премиальная кофейня','Қаҳвахонаи премиум','Premium coffee shop'],source:'provided'}];
-const serviceData=[
- [['Лендинги','Сомонаҳои яксаҳифа','Landing pages'],['Выразительные страницы для услуг, продуктов и запуска бренда.','Саҳифаҳои ҷолиб барои хизматҳо, маҳсулот ва бренд.','Expressive pages for services, products and brand launches.'],'<path d="M3 5h18v14H3zM3 9h18M7 13h5M7 16h10"/>'],
- [['Корпоративные сайты','Сомонаҳои ширкат','Business websites'],['Представляем компанию, её услуги, ценности и проекты.','Ширкат, хизматҳо, арзишҳо ва лоиҳаҳои онро муаррифӣ мекунем.','Present your company, services, values and projects.'],'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>'],
- [['Интернет-магазины','Мағозаҳои онлайн','Online stores'],['Каталоги, карточки, корзина и продуманный путь покупателя.','Феҳрист, кортҳо, сабад ва роҳи қулайи харидор.','Catalogs, product cards, carts and thoughtful shopping journeys.'],'<path d="M5 7h14l2 14H3L5 7ZM9 8V6a3 3 0 0 1 6 0v2"/>'],
- [['UI/UX дизайн','Дизайни UI/UX','UI/UX design'],['Чистая композиция, дизайн-система и интерактивный прототип.','Композитсияи тоза, низоми дизайн ва прототипи интерактивӣ.','Clear composition, design systems and interactive prototypes.'],'<path d="M4 4h16v16H4zM4 9h16M9 9v11M12 13h5M12 16h5"/>'],
- [['Motion & 3D','Motion ва 3D','Motion & 3D'],['Смена сцен, параллакс и плавные анимации интерфейса.','Ивазшавии саҳнаҳо, параллакс ва аниматсияҳои нарм.','Scene transitions, parallax and smooth interface motion.'],'<path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm0 10 9-5M12 13 3 8M12 13v8"/>'],
- [['Поддержка','Дастгирӣ','Maintenance'],['Доработки, техническая оптимизация и подготовка к запуску.','Такмил, беҳсозии техникӣ ва омодагӣ ба нашр.','Refinements, technical optimization and launch preparation.'],'<path d="M4 13a8 8 0 0 1 16 0M4 13H3v6h4v-6H4Zm16 0h1v6h-4v-6h3ZM17 19c0 2-2 3-5 3"/>']];
-const values=[['Индивидуальный подход к каждому проекту','Равиши инфиродӣ ба ҳар лоиҳа','An individual approach to every project'],['Удобство на компьютере и телефоне','Қулайӣ дар компютер ва телефон','Usability on desktop and mobile'],['Внимание к скорости и деталям','Диққат ба суръат ва ҷузъиёт','Attention to speed and detail'],['Открытое обсуждение задач и стоимости','Муҳокимаи ошкори вазифаҳо ва нарх','Transparent discussions of scope and price']];
-const steps=[[[ 'Бриф','Бриф','Brief'],['Уточняем цели и задачи.','Ҳадаф ва вазифаҳоро муайян мекунем.','Define your goals and scope.']], [['Дизайн','Дизайн','Design'],['Создаём и согласовываем макет.','Макет месозем ва мувофиқа мекунем.','Create and approve the visual design.']], [['Разработка','Барномасозӣ','Development'],['Собираем интерфейс и проверяем логику.','Интерфейс месозем ва мантиқро месанҷем.','Build the interface and verify functionality.']], [['Запуск','Нашр','Launch'],['Тестируем, публикуем и передаём проект.','Санҷида, нашр ва лоиҳаро месупорем.','Test, deploy and hand over the project.']]];
-const faq=[[[ 'Сколько времени занимает разработка?','Сохтани сомона чанд вақт мегирад?','How long does a project take?'],['Срок зависит от объёма и сложности. После обсуждения мы согласуем этапы и график.','Муҳлат аз ҳаҷм ва мураккабӣ вобаста аст. Пас аз муҳокима ҷадвалро мувофиқа мекунем.','Timing depends on scope and complexity. We agree on milestones after discussion.']], [['Будет ли сайт работать на телефоне?','Сомона дар телефон кор мекунад?','Will the website work on mobile?'],['Да. Адаптивную вёрстку и проверку на разных размерах экрана включаем в процесс.','Бале. Мутобиқсозӣ ва санҷиши экранҳои гуногун қисми раванди кор аст.','Yes. Responsive layouts and testing across viewport sizes are part of the process.']], [['Домен и хостинг входят в стоимость?','Домен ва хостинг ба нарх дохил мешаванд?','Are domain and hosting included?'],['Домен, хостинг и сторонние сервисы согласовываются отдельно.','Домен, хостинг ва хизматҳои дигар алоҳида мувофиқа мешаванд.','Domain, hosting and third-party services are agreed separately.']], [['Можно ли добавить несколько языков?','Якчанд забон илова кардан мумкин аст?','Can you add multiple languages?'],['Да. Подготовим структуру переключения языков и согласуем переводы.','Бале. Сохтори иваз кардани забонҳоро омода ва тарҷумаҳоро мувофиқа мекунем.','Yes. We can implement language switching and agree on translations.']]];
-const media=matchMedia('(prefers-color-scheme:dark)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-function read(k,d){try{return localStorage.getItem(k)||d}catch{return d}}function store(k,v){try{localStorage.setItem(k,v)}catch{}}
-let lang=read('somon-lang','ru');if(!['ru','tg','en'].includes(lang))lang='ru';let theme=read('somon-theme','dark');if(!['dark','light','auto'].includes(theme))theme='dark';let active=0,category='all',playing=!reduced.matches,last=0;
-// Один таймер управляет заполнением полоски и сменой сайта.
-const slideTimer = $('#sceneProgress').animate(
-  [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}],
-  {duration:7500, easing:'linear', fill:'both'}
-);
-slideTimer.pause();
-function syncSlideTimer() {
-  const visible = !document.hidden && !$('#modal').open && scrollY < $('#home').offsetHeight;
-  if (playing && visible) {
-    if (slideTimer.playState === 'paused') slideTimer.play();
-  } else if (slideTimer.playState === 'running') slideTimer.pause();
-}
-const t=a=>a[['ru','tg','en'].indexOf(lang)]||a[0], tr=k=>t(words[k]), url=p=>`https://${p.host}.netlify.app/`;
-function art(p,cls=''){return p.img?`<img class="${cls}" src="assets/${p.img}.${p.extension || 'webp'}" alt="${p.name}" decoding="async">`:`<div class="${cls} project-placeholder" style="--pc:${p.color}"><strong>${p.name}</strong><small>${tr('preview')}</small></div>`}
-function renderSceneButtons(){ $('#scenes').innerHTML=projects.map((p,i)=>`<button class="scene-thumb ${active===i?'active':''}" data-scene="${i}" aria-label="${p.name}" aria-pressed="${active===i}">${p.img?`<img src="assets/${p.img}.${p.extension || 'webp'}" alt="">`:`<div class="mini-placeholder" style="--pc:${p.color}"></div>`}<span>${p.name}</span></button>`).join('') }
-function setScene(i,animate=true){active=(i+projects.length)%projects.length;let p=projects[active];document.documentElement.style.setProperty('--scene',p.color);document.documentElement.style.setProperty('--scene-rgb',p.rgb);const ambient=document.createElement('div');ambient.className='scene-glow';ambient.style.setProperty('--glow',p.color);$('.atmosphere').prepend(ambient);const previous=[...$$('.scene-glow')].filter(el=>el!==ambient);requestAnimationFrame(()=>requestAnimationFrame(()=>{ambient.classList.add('visible');previous.forEach(el=>{el.classList.remove('visible');setTimeout(()=>el.remove(),1000)})}));const screen=$('#screen');const wrapper=document.createElement('div');wrapper.innerHTML=art(p,p.img?'scene-img':'scene-placeholder');const el=wrapper.firstElementChild;screen.append(el);const old=[...screen.children].filter(x=>x!==el);if(!animate||reduced.matches){el.classList.add('visible');old.forEach(x=>x.remove())}else{requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('visible');old.forEach(x=>{x.classList.remove('visible');setTimeout(()=>x.remove(),850)})}));if(window.gsap)gsap.fromTo('#sceneName',{y:9,opacity:0},{y:0,opacity:1,duration:.5,ease:'power2.out'})}$('#sceneName').textContent=p.name;$('#sceneCount').textContent=String(active+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0');$('#sceneLink').href=url(p);$$('.scene-thumb').forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-pressed',String(j===active))});const current=$(`.scene-thumb[data-scene="${active}"]`);if(current&&animate){let box=$('#scenes');box.scrollTo({left:current.offsetLeft-box.offsetLeft-box.clientWidth/2+current.offsetWidth/2,behavior:reduced.matches?'instant':'smooth'})}slideTimer.currentTime=0;syncSlideTimer();}
-function setPlay(v){playing=v;syncSlideTimer();$('#play').textContent=v?'Ⅱ':'▶';$('#play').setAttribute('aria-label',tr(v?'pause':'resume'))}
-function applyTheme(){document.documentElement.dataset.theme=theme==='auto'?(media.matches?'dark':'light'):theme;$('#theme').value=theme;store('somon-theme',theme)}
-function renderProjects(){const list=projects.map((p,i)=>({p,i})).filter(({p})=>category==='all'||p.type===category);$('#projects').innerHTML=list.map(({p,i})=>`<article class="project reveal" style="--pc:${p.color}35"><div class="project-visual">${art(p)}</div><div class="project-body"><div class="project-top"><span class="project-type">${tr(p.type)}</span><span class="project-type">${String(i+1).padStart(2,'0')}</span></div><h3>${p.name}</h3><p>${t(p.desc)}</p><div class="project-actions"><a href="${url(p)}" target="_blank" rel="noopener">${tr('live')}</a><button data-details="${i}">${tr('details')}</button></div></div></article>`).join('');$$('.filter').forEach(b=>{b.classList.toggle('active',b.dataset.filter===category);b.setAttribute('aria-pressed',String(b.dataset.filter===category))});observe()}
-function render(){document.documentElement.lang=lang;$('#lang').value=lang;store('somon-lang',lang);$$('[data-i]').forEach(el=>{if(words[el.dataset.i]){el.textContent=tr(el.dataset.i);if(el.tagName==='H2')el.style.whiteSpace='pre-line'}});$('#serviceGrid').innerHTML=serviceData.map(([name,desc,svg])=>`<article class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></div><div><h3>${t(name)}</h3><p>${t(desc)}</p><a href="#contact">${tr('order')}</a></div></article>`).join('');$('#filters').innerHTML=['all', ...new Set(projects.map(p => p.type))].map(k=>`<button class="filter" data-filter="${k}">${tr(k)}</button>`).join('');$('#values').innerHTML=values.map(x=>`<div class="value"><i>✓</i><span>${t(x)}</span></div>`).join('');$('#steps').innerHTML=steps.map(([a,b],i)=>`<div class="step reveal"><span>0${i+1}</span><h3>${t(a)}</h3><p>${t(b)}</p></div>`).join('');$('#faq').innerHTML=faq.map(([a,b])=>`<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join('');renderSceneButtons();setScene(active,false);renderProjects();setPlay(playing);calculate();observe()}
-function calculate(){const total=[800,1500,2500][Number($('#kind').value)] + ($('#multi').checked?350:0)+($('#anim').checked?500:0);$('#total').textContent=total.toLocaleString(lang==='en'?'en-US':'ru-RU')+' TJS';return total}
-function showDetails(i){const p=projects[i];$('#modalBody').innerHTML=`<span class="project-type">${tr('demo')} · ${tr(p.type)}</span><h2>${p.name}</h2><p>${t(p.desc)}</p>${p.img?`<img src="assets/${p.img}.${p.extension || 'webp'}" alt="${p.name}">`:''}<p>${tr(p.source)}</p><a class="button primary" href="${url(p)}" target="_blank" rel="noopener">${tr('live')}</a>`;$('#modal').showModal()}
-let observer;function observe(){if(reduced.matches||!('IntersectionObserver' in window))return;if(!observer)observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const el=e.target;observer.unobserve(el);if(window.gsap)gsap.fromTo(el,{y:20,opacity:.45},{y:0,opacity:1,duration:.72,ease:'power2.out'});else el.animate([{opacity:.6,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})}}),{threshold:.08});$$('.reveal').forEach(e=>{if(!e.dataset.observed){e.dataset.observed='true';observer.observe(e)}})}
-$('#scenes').addEventListener('click',e=>{const b=e.target.closest('[data-scene]');if(b)setScene(+b.dataset.scene)});$('#prev').onclick=()=>setScene(active-1);$('#next').onclick=()=>setScene(active+1);$('#play').onclick=()=>setPlay(!playing);$('#lang').onchange=e=>{lang=e.target.value;render()};$('#theme').onchange=e=>{theme=e.target.value;applyTheme()};media.addEventListener('change',()=>{if(theme==='auto')applyTheme()});reduced.addEventListener('change',()=>{if(reduced.matches)setPlay(false)});$('#filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){category=b.dataset.filter;renderProjects()}};$('#projects').onclick=e=>{const b=e.target.closest('[data-details]');if(b)showDetails(+b.dataset.details)};$('#close').onclick=()=>$('#modal').close();$('#modal').addEventListener('click',e=>{if(e.target===e.currentTarget)$('#modal').close()});$('#privacy').onclick=()=>{$('#modalBody').innerHTML=`<h2>${tr('privacy')}</h2><p>${tr('privacyBody')}</p>`;$('#modal').showModal()};$('#menu').onclick=()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))};$$('#nav a').forEach(a=>a.onclick=()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')});['kind','multi','anim'].forEach(id=>$('#'+id).onchange=calculate);$('#estimateBtn').onclick=()=>{$('#message').value=`${tr('kind')}: ${$('#kind').selectedOptions[0].textContent}\n${tr('from')}: ${calculate()} TJS\n`};function briefText(){return 'Заявка с сайта Somon Digital'+String.fromCharCode(10,10)+'Имя: '+$('#name').value.trim()+String.fromCharCode(10)+'Контакт: '+$('#reply').value.trim()+String.fromCharCode(10)+'Описание проекта: '+$('#message').value.trim()} $('#briefWhatsApp').onclick=()=>{if(!$('#brief').reportValidity())return;window.open('https://wa.me/992066777704?text='+encodeURIComponent(briefText()),'_blank','noopener,noreferrer')};$('#brief').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,status=$('#formStatus'),button=form.querySelector('[type="submit"]');if(!form.reportValidity())return;button.disabled=true;button.textContent='Отправляем…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('send failed');status.textContent='Спасибо! Заявка отправлена. Мы скоро свяжемся с вами.';form.reset()}catch{status.textContent='Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.'}finally{button.disabled=false;button.textContent='Оставить заявку'}};
 
-window.addEventListener('scroll',()=>{$('#progress').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
-const canvas=$('#particles'),ctx=canvas.getContext('2d');let pts=[],W=0,H=0;function resize(){const d=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();W=r.width;H=r.height;canvas.width=Math.floor(W*d);canvas.height=Math.floor(H*d);ctx.setTransform(d,0,0,d,0,0);pts=Array.from({length:Math.min(90,Math.floor(W/14))},()=>({x:Math.random()*W,y:Math.random()*H,s:.3+Math.random()*1.6,v:.12+Math.random()*.45,a:.15+Math.random()*.6}))}new ResizeObserver(resize).observe(canvas);function tick(now){if(!document.hidden){syncSlideTimer();if(playing&&!$('#modal').open&&scrollY<$('#home').offsetHeight&&slideTimer.playState==='finished')setScene(active+1);if(now-last>30&&!reduced.matches&&scrollY<innerHeight*1.3){last=now;ctx.clearRect(0,0,W,H);const rgb=projects[active].rgb;for(let p of pts){p.y-=p.v;p.x+=.1;if(p.y<0)p.y=H;if(p.x>W)p.x=0;ctx.fillStyle=`rgba(${rgb},${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill()}}}requestAnimationFrame(tick)}document.addEventListener('visibilitychange',syncSlideTimer);
-applyTheme();render();$('#year').textContent=new Date().getFullYear();requestAnimationFrame(tick);window.addEventListener('load',()=>{if(window.gsap&&window.ScrollTrigger&&!reduced.matches){gsap.registerPlugin(ScrollTrigger);gsap.fromTo('.hero-copy',{y:16,opacity:.6},{y:0,opacity:1,duration:.9,ease:'power3.out'})}});
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const languages = ['ru', 'tg', 'en'];
+const themes = ['dark', 'light', 'auto'];
+const localeCodes = {ru: 'ru-RU', tg: 'tg-TJ', en: 'en-GB'};
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const studio = {
+  whatsapp: '992066777704',
+  telegram: '+992942666555',
+  photos: [],
+  reviews: []
+};
+
+function preference(key, options) {
+  try {
+    const value = localStorage.getItem('somon-' + key);
+    if (options.includes(value)) return value;
+  } catch {}
+  return options[0];
+}
+function save(key, value) {
+  try { localStorage.setItem('somon-' + key, value); } catch {}
+}
+
+let lang = preference('lang', languages);
+let theme = preference('theme', themes);
+let slide = 0;
+let filter = 0;
+let plan = 0;
+const extras = new Set();
+
+const t = text => text.split('|')[languages.indexOf(lang)];
+const copy = {
+  skip:'К содержанию|Ба муҳтаво|Skip to content',
+  work:'Проекты|Лоиҳаҳо|Projects',
+  pricing:'Тарифы|Нархҳо|Pricing',
+  about:'О нас|Дар бораи мо|About',
+  contact:'Контакты|Тамос|Contact',
+  dark:'Тёмная|Торик|Dark',
+  light:'Светлая|Равшан|Light',
+  auto:'Авто|Худкор|Auto',
+  discuss:'Обсудить проект|Муҳокимаи лоиҳа|Discuss a project',
+  kicker:'Независимая веб-студия • Душанбе|Веб-студияи мустақил • Душанбе|Independent web studio • Dushanbe',
+  headline:'Сайты, которые|Сомона барои|Websites that',
+  accent:'продают.|фурӯш.|sell.',
+  intro:'Сначала делаем живое демо за 24–48 часов. Платите, только если результат вас устраивает.|Дар 24–48 соат намунаи кории сомонаро месозем. Танҳо агар натиҷа писанд ояд, пардохт мекунед.|Try a working demo in 24–48 hours. Pay only if you’re happy with the result.',
+  demo:'Получить бесплатное демо|Гирифтани намунаи ройгон|Get a free demo',
+  see:'Смотреть работы|Дидани корҳо|View our work',
+  live:'живых проектов|лоиҳаи фаъол|live projects',
+  price:'от 800 TJS|аз 800 TJS|From 800 TJS',
+  start:'стоимость сайта|нархи сомона|starting price',
+  prepay:'предоплаты за демо|пешпардохт барои намуна|upfront for the demo',
+  languages:'языки общения|забони муошират|languages spoken',
+  portfolio:'Портфолио|Портфолио|Portfolio',
+  selected:'Избранные проекты|Лоиҳаҳои интихобӣ|Selected work',
+  approach:'Наш подход|Равиши мо|Our approach',
+  risk:'Как мы снижаем риски|Чӣ тавр хавфро кам мекунем|How we reduce risk',
+  choose:'Сколько стоит сайт?|Сомона чанд пул аст?|How much does a website cost?',
+  estimate:'Цены и сроки ориентировочные. Выберите пакет и дополнительные функции, чтобы получить расчёт.|Нарх ва муҳлатҳо тахминӣ ҳастанд. Барои ҳисоб баста ва имконоти иловагиро интихоб кунед.|Prices and timelines are estimates. Pick a package and optional features to see your total.',
+  total:'Предварительная стоимость|Арзиши тахминӣ|Estimated total',
+  quote:'Отправить расчёт в WhatsApp|Ирсоли ҳисоб ба WhatsApp|Send estimate via WhatsApp',
+  quoteTg:'Отправить расчёт в Telegram|Ирсоли ҳисоб ба Telegram|Send estimate via Telegram',
+  team:'Два разработчика из Душанбе|Ду барномасоз аз Душанбе|Two developers in Dushanbe',
+  direct:'Работаем онлайн по всему миру. От первой идеи до запуска вы общаетесь напрямую с теми, кто делает сайт.|Бо муштариён дар саросари ҷаҳон онлайн кор мекунем. Аз идея то нашр бо созандагони сомона бевосита суҳбат мекунед.|We work remotely worldwide. From the first idea to launch, you talk directly to the people building your website.',
+  reviews:'Отзывы|Назари муштариён|Client feedback',
+  faq:'Вопросы и гарантии|Саволҳо ва кафолатҳо|Questions and guarantees',
+  talk:'Обсудим ваш сайт?|Сомонаи шуморо муҳокима кунем?|Let’s talk about your website',
+  brief:'Расскажите о бизнесе и о том, что должен уметь сайт. Подготовим живое демо за 24–48 часов.|Дар бораи тиҷорат ва вазифаҳои сомона нависед. Намунаи кориро дар 24–48 соат омода мекунем.|Tell us about your business and what your website should do. We’ll prepare a working demo in 24–48 hours.',
+  name:'Ваше имя|Номи шумо|Your name',
+  reply:'Телефон, почта или ник|Телефон, почта ё номи корбар|Phone, email or username',
+  message:'О проекте|Дар бораи лоиҳа|Project details',
+  send:'Оставить заявку|Ирсоли дархост|Send enquiry',
+  notice:'Заявка отправляется через Formspree. В мессенджере подтвердите отправку сообщения.|Дархост тавассути Formspree фиристода мешавад. Дар паёмрасон ирсолро тасдиқ кунед.|Enquiries go through Formspree. If you choose a messenger, press send in the chat.',
+  want:'Здравствуйте! Хочу получить бесплатное демо сайта для моего бизнеса.|Салом! Намунаи ройгони сомона барои тиҷоратам мехоҳам.|Hi! I’d like a free website demo for my business.',
+  open:'Открыть живой сайт|Кушодани сомона|Open live site',
+  similar:'Хочу так же|Ҳамин гуна мехоҳам|Get a similar site',
+  prev:'Предыдущий проект|Лоиҳаи қаблӣ|Previous project',
+  next:'Следующий проект|Лоиҳаи навбатӣ|Next project',
+  pending:'Отправляем…|Дар ҳоли ирсол…|Sending…',
+  sent:'Спасибо! Заявка отправлена.|Ташаккур! Дархост ирсол шуд.|Thanks! Your enquiry was sent.',
+  error:'Не удалось отправить заявку. Попробуйте снова или напишите в мессенджере.|Дархост ирсол нашуд. Боз кӯшиш кунед ё дар паёмрасон нависед.|We couldn’t send your enquiry. Try again or use a messenger.'
+};
+const tr = key => t(copy[key]);
+const wa = (message, number = studio.whatsapp) => 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+const tg = message => 'https://t.me/' + studio.telegram + '?text=' + encodeURIComponent(message);
+
+const niches = ['Все|Ҳама|All','Рестораны и кафе|Тарабхонаҳо ва қаҳвахонаҳо|Restaurants & cafés','Интернет-магазины|Мағозаҳои онлайн|Online stores','Медицина и бизнес|Тиб ва тиҷорат|Healthcare & business'];
+const projects=[
+ {name:'VELORA',host:'hiloli-sumka',img:'velora',color:'#ff4357'},
+ {name:'FLOREA',host:'hiloli-florea',img:'florea',color:'#ef8db7'},
+ {name:'AURUM JEWELS',host:'hiloli-uvelir',img:'aurum',color:'#e8b56d'},
+ {name:'Шириниҳои Шафоат',host:'hiloli-fabric',img:'fabric',color:'#e58da5'},
+ {name:'MERVE',host:'hiloli-resto',img:'merve',color:'#e7ac59'},
+ {name:'DentaNur',host:'hiloli-denta-demo',img:'denta',extension:'png',color:'#65ceff'},
+ {name:'COFFEE LUXE',host:'hiloli-coffee-demo',img:'coffee',color:'#d4a76d'}];
+
+const cases = [
+  [2,'Показать характер коллекции сумок.|Сабки маҷмуаи сумкаҳоро нишон додан.|Show the character of the handbag collection.','Связали каждый цвет со своей стихией и вынесли коллекцию на первый экран.|Ҳар рангро бо як унсур пайваст карда, маҷмуаро дар экрани аввал нишон додем.|Paired each colour with an element and featured the collection on the first screen.','Оттенки можно сравнить до перехода к покупкам.|Рангҳоро пеш аз харид муқоиса кардан мумкин аст.|Shoppers can compare colours before browsing products.'],
+  [2,'Упростить выбор букета.|Интихоби гулдастаро осон кардан.|Make it easier to choose a bouquet.','Добавили фотокаталог, избранное и корзину.|Феҳристи аксҳо, писандидаҳо ва сабадро илова кардем.|Added a photo catalogue, favourites and a basket.','Покупатель может сохранить варианты и вернуться к ним позже.|Харидор метавонад вариантҳоро нигоҳ дорад ва баъдтар ба онҳо баргардад.|Shoppers can save a shortlist and come back to it.'],
+  [2,'Показать украшения в образе.|Ҷавоҳиротро ҳангоми пӯшидан нишон додан.|Show what the jewellery looks like when worn.','Совместили крупные портреты и ссылки на коллекции.|Аксҳои калонро бо пайвандҳо ба маҷмуаҳо якҷо кардем.|Paired close-up portraits with links to collections.','Проще оценить масштаб изделия и найти похожие модели.|Андозаи маснуотро дида, модели монандро ёфтан осон аст.|Visitors can judge scale and discover similar pieces.'],
+  [3,'Представить продукцию семьям и оптовым покупателям.|Маҳсулотро ба оилаҳо ва харидорони яклухт муаррифӣ кардан.|Present the products to families and wholesale buyers.','Разделили сладости по категориям и добавили раздел для партнёров.|Шириниҳоро гурӯҳбандӣ карда, бахше барои шарикон илова кардем.|Grouped sweets by category and added a section for partners.','Семьи могут выбрать угощение, партнёры — обсудить поставки.|Оилаҳо метавонанд ширинӣ интихоб кунанд ва шарикон таҳвилро баррасӣ кунанд.|Families can choose treats and partners can discuss supply.'],
+  [1,'Передать атмосферу ресторана до визита.|Фазои тарабхонаро пеш аз ташриф нишон додан.|Give guests a feel for the restaurant before they visit.','Объединили презентацию кухни и меню на одной странице.|Муаррифии таомҳо ва менюро дар як саҳифа ҷой додем.|Brought the story of the cuisine and the menu onto one page.','Гости могут заранее решить, что попробовать.|Меҳмонон метавонанд пешакӣ таом интихоб кунанд.|Guests can plan what to try before arriving.'],
+  [3,'Упростить первый контакт со стоматологией.|Тамосро бо дармонгоҳи дандон осон кардан.|Make it easy to contact a dental clinic.','Собрали блок услуг и вынесли кнопку записи на первый экран.|Хизматҳоро ҷамъ карда, тугмаи сабти қабулро дар экрани аввал гузоштем.|Grouped services and put the booking button on the first screen.','Пациенту сразу видно, как записаться и куда позвонить.|Бемор зуд мебинад, ки чӣ тавр ба қабул сабт шавад ё занг занад.|Patients quickly find the booking option and phone number.'],
+  [1,'Познакомить гостей с кофейней и напитками.|Меҳмононро бо қаҳвахона ва нӯшокиҳо шинос кардан.|Introduce the coffee shop and its drinks.','Связали меню, галерею и контакты короткой навигацией.|Меню, аксҳо ва тамосро бо пайвандҳои зуд пайваст кардем.|Added quick links to the menu, gallery and contact details.','Можно посмотреть интерьер и выбрать напиток с телефона.|Аз телефон толорро дида, нӯшокӣ интихоб кардан мумкин аст.|Guests can explore the interior and choose a drink on their phone.']
+];
+
+const projectURL = project => 'https://' + project.host + '.netlify.app/';
+const desktopImage = project => 'assets/' + project.img + (project.img === 'denta' ? '.png' : '.webp');
+
+function displaySlide(index) {
+  slide = (index + projects.length) % projects.length;
+  const project = projects[slide];
+  const img = $('#screen img');
+  $('#screen').href = projectURL(project);
+  img.alt = $('#current').textContent = project.name;
+  img.src = desktopImage(project);
+  $('#number').textContent = String(slide + 1).padStart(2, '0');
+  $('.track i').style.width = (slide + 1) / projects.length * 100 + '%';
+  if (!reduced.matches) img.animate([{opacity: .5}, {opacity: 1}], {duration: 280});
+}
+
+function showProjects() {
+  $('#filters').innerHTML = niches.map((label, index) =>
+    '<button type="button" data-filter="' + index + '" aria-pressed="' + (filter === index) + '">' + t(label) + '</button>'
+  ).join('');
+  const labels = ['Задача|Вазифа|Goal', 'Что сделали|Чӣ кардем|Our approach', 'Польза|Фоида|Value'];
+  $('#projects').innerHTML = projects.map((project, index) => {
+    const [category, ...details] = cases[index];
+    if (filter && filter !== category) return '';
+    const example = t('Здравствуйте! Хочу сайт в стиле проекта|Салом! Бо сабки ин лоиҳа сомона мехоҳам|Hi! I’d like a website inspired by') + ' ' + project.name + '.';
+    const url = projectURL(project);
+    return '<article class="project"><a class="preview" href="' + url + '" target="_blank" rel="noopener" style="--tint:' + project.color + '">' +
+      '<img class="desktop" loading="lazy" decoding="async" src="' + desktopImage(project) + '" alt="' + project.name + '">' +
+      '<img class="mobile" loading="lazy" decoding="async" src="assets/' + project.img + '-mobile.webp" alt="">' +
+      '</a><section><small>' + t('Концепт|Намуна|Concept') + ' · ' + t(niches[category]) + '</small><h3>' + project.name + '</h3><dl>' +
+      details.map((detail, i) => '<dt>' + t(labels[i]) + '</dt><dd>' + t(detail) + '</dd>').join('') +
+      '</dl><div class="actions"><a class="btn ghost" href="' + url + '" target="_blank" rel="noopener">' + tr('open') +
+      '</a><a class="textlink" href="' + wa(example) + '" target="_blank" rel="noopener">' + tr('similar') + ' →</a></div></section></article>';
+  }).join('');
+}
+const plans = [
+  [800,'Быстрый старт|Оғози зуд|Quick start','QR-меню или лендинг|QR-меню ё саҳифаи муаррифӣ|QR menu or landing page','Адаптация под телефон|Мутобиқ ба телефон|Mobile layout','Ориентир: 3–5 дней|Тахминан 3–5 рӯз|Typically 3–5 days'],
+  [1500,'Бизнес|Тиҷорат|Business','Страницы услуг и о компании|Саҳифаҳои хизматрасонӣ ва ширкат|Service and company pages','Форма заявки и адаптив|Шакли дархост ва тарҳи мутобиқ|Enquiry form and responsive layout','Ориентир: 5–10 дней|Тахминан 5–10 рӯз|Typically 5–10 days'],
+  [2500,'E-commerce|Мағозаи онлайн|E-commerce','Каталог и карточки товаров|Феҳрист ва саҳифаҳои мол|Catalogue and product pages','Корзина и оформление заказа|Сабад ва сабти фармоиш|Basket and order flow','Ориентир: 10–15 дней|Тахминан 10–15 рӯз|Typically 10–15 days']
+];
+const options = [
+  [350,'Дополнительный язык|Забони иловагӣ|Additional language'],
+  [500,'Расширенные анимации|Аниматсияи пешрафта|Advanced animations']
+];
+function list(items) {
+  return '<ul>' + items.map(item => '<li>' + t(item) + '</li>').join('') + '</ul>';
+}
+function money(amount) {
+  return new Intl.NumberFormat(localeCodes[lang]).format(amount) + ' TJS';
+}
+function showPricing() {
+  $('#plans').innerHTML = plans.map(([price, title, ...items], index) =>
+    '<label class="plan"><input type="radio" name="plan" value="' + index + '"' + (index === plan ? ' checked' : '') +
+    '><b>' + t(title) + '</b><strong>' + t('от|аз|From') + ' ' + money(price) + '</strong>' + list(items) + '</label>'
+  ).join('');
+  $('#extras').innerHTML = options.map(([price, title], index) =>
+    '<label><input type="checkbox" value="' + index + '"' + (extras.has(index) ? ' checked' : '') +
+    '>' + t(title) + '<b>+' + money(price) + '</b></label>'
+  ).join('');
+  updateQuote();
+}
+function updateQuote() {
+  const [base, title] = plans[plan];
+  const selected = options.filter((_, index) => extras.has(index));
+  const amount = base + selected.reduce((sum, [price]) => sum + price, 0);
+  $('#sum').textContent = money(amount);
+  const message = [
+    t('Здравствуйте! Хочу обсудить расчёт для сайта.|Салом! Мехоҳам ҳисобро барои сомона муҳокима кунам.|Hello! I’d like to discuss a website estimate.'),
+    t('Пакет|Баста|Package') + ': ' + t(title) + ' · ' + money(base),
+    ...selected.map(([price, label]) => t(label) + ' · +' + money(price)),
+    tr('total') + ': ' + money(amount)
+  ].join('\n');
+  $('#quote').href = wa(message);
+  $('#quoteTelegram').href = tg(message);
+}
+
+const comparison = [
+  ['Обычная студия или фрилансер|Студия ё фрилансер|Typical studio or freelancer',
+   'Может потребоваться предоплата, например 50%|Шояд пешпардохт, масалан 50%, талаб шавад|May ask for a deposit, such as 50%',
+   'На старте часто доступны только макеты|Дар аввал аксар вақт танҳо макет дастрас аст|May show mockups at the start',
+   'Сроки и доплаты за правки зависят от исполнителя|Муҳлат ва ҳаққи ислоҳот аз иҷрокунанда вобаста аст|Timelines and revision fees depend on the provider'],
+  ['Somon Digital|Somon Digital|Somon Digital',
+   'Живое демо за 24–48 часов без предоплаты|Намунаи корӣ дар 24–48 соат бе пешпардохт|Working demo in 24–48 hours with no deposit',
+   'Смета с составом работ до оплаты|Ҳисоб бо рӯйхати корҳо пеш аз пардохт|Itemised estimate before payment',
+   'Срок запуска и поддержка согласуются заранее|Муҳлати нашр ва дастгириро пешакӣ мувофиқа мекунем|Launch date and support agreed upfront']
+];
+const team = [
+  ['D/M','Дизайн и анимация|Дизайн ва аниматсия|Design & motion','Визуальная концепция, интерфейс и анимация сайта.|Консепсияи визуалӣ, интерфейс ва аниматсияи сомона.|Visual direction, interface design and motion.'],
+  ['A/C','Архитектура и код|Меъморӣ ва код|Architecture & code','Адаптивная вёрстка, формы, интеграции и запуск.|Тарҳи мутобиқ, шаклҳо, ҳамгироӣ ва нашр.|Responsive development, forms, integrations and launch.']
+];
+const faq = [
+  ['Когда будет готов сайт?|Сомона кай омода мешавад?|When will my website be ready?','Первое рабочее демо готовим за 24–48 часов. Срок запуска зависит от объёма проекта и готовности материалов.|Намунаи аввалро дар 24–48 соат омода мекунем. Муҳлати нашр аз ҳаҷми кор ва мавод вобаста аст.|The first working demo takes 24–48 hours. Launch depends on the scope and how ready your materials are.'],
+  ['Сколько правок входит?|Чанд даври ислоҳот дохил аст?|How many revisions are included?','Количество раундов и объём правок фиксируем в смете до старта платного этапа.|Шумора ва ҳаҷми ислоҳотро пеш аз марҳилаи пулакӣ дар ҳисоб сабт мекунем.|We agree the number and scope of revision rounds before paid work begins.'],
+  ['Кто готовит тексты и фото?|Матн ва аксҳоро кӣ омода мекунад?|Who prepares copy and photos?','Можем использовать ваши материалы или отдельно согласовать помощь с контентом.|Маводи шуморо истифода мебарем ё кумак бо муҳтаворо алоҳида мувофиқа мекунем.|We can use your materials or agree on content support separately.'],
+  ['Что с доменом и хостингом?|Домен ва хостинг чӣ гунаанд?|What about the domain and hosting?','Поможем подобрать и подключить. Расходы на домен, хостинг и сторонние сервисы согласуем отдельно.|Дар интихоб ва пайвасткунӣ кумак мекунем. Хароҷоти домен, хостинг ва хизматҳои дигарро алоҳида мувофиқа мекунем.|We help you choose and connect them. Domain, hosting and third-party costs are agreed separately.'],
+  ['Кому достанутся код и доступы?|Код ва дастрасӣ ба кӣ дода мешаванд?|Who gets the code and access?','Передачу исходников, доступов и прав оговариваем в смете до оплаты. Условия сторонних сервисов и материалов действуют отдельно.|Супоридани код, дастрасӣ ва ҳуқуқҳоро пеш аз пардохт мувофиқа мекунем. Шартҳои хизматҳо ва маводи беруна алоҳида амал мекунанд.|We agree on source code, access and rights before payment. Third-party terms apply separately.'],
+  ['Когда нужно платить?|Кай бояд пардохт кунам?|When do I pay?','За демо предоплаты нет. Если вам подходит результат, согласуем итоговый объём, стоимость и порядок оплаты.|Барои намуна пешпардохт нест. Агар натиҷа писанд ояд, ҳаҷм, нарх ва тартиби пардохтро мувофиқа мекунем.|There’s no deposit for the demo. If you’re happy with it, we agree on scope, price and payment terms.']
+];
+function showTrust() {
+  $('#compare').innerHTML = comparison.map(([title, ...items]) =>
+    '<article class="panel"><h3>' + t(title) + '</h3>' + list(items) + '</article>'
+  ).join('');
+  $('#people').innerHTML = team.map(([initials, title, desc], index) => {
+    const photo = studio.photos[index];
+    const avatar = photo ? '<img src="' + photo + '" alt="">' : '<div class="portrait" aria-hidden="true">' + initials + '</div>';
+    return '<article class="panel role">' + avatar + '<div><h3>' + t(title) + '</h3><p>' + t(desc) + '</p></div></article>';
+  }).join('');
+  const messages = $('#messages');
+  messages.replaceChildren();
+  if (studio.reviews.length) {
+    for (const review of studio.reviews) {
+      const card = document.createElement('article');
+      card.className = 'panel';
+      const author = document.createElement('h3');
+      author.textContent = review.author;
+      card.append(author);
+      if (review.image) {
+        const image = document.createElement('img');
+        image.src = review.image;
+        image.alt = review.text || tr('reviews');
+        image.loading = 'lazy';
+        card.append(image);
+      } else {
+        const quote = document.createElement('p');
+        quote.textContent = review.text;
+        card.append(quote);
+      }
+      messages.append(card);
+    }
+  } else {
+    messages.innerHTML = '<p>' + t('Отзывы пока не опубликованы. Работу студии можно оценить по живым сайтам.|Назари муштариён ҳоло нашр нашудааст. Корҳои студияро дар сомонаҳои фаъол бубинед.|Client reviews haven’t been published yet. Explore the live sites to see our work.') +
+      '</p><a class="textlink" href="#work">' + tr('see') + ' →</a>';
+  }
+  const opened = all('#questions details').map(item => item.open);
+  $('#questions').innerHTML = faq.map(([question, answer], index) =>
+    '<details' + (opened[index] ? ' open' : '') + '><summary>' + t(question) + '</summary><p>' + t(answer) + '</p></details>'
+  ).join('');
+}
+
+function applyTheme() {
+  const effective = theme === 'auto' ? (systemDark.matches ? 'dark' : 'light') : theme;
+  document.documentElement.dataset.theme = effective;
+  $('meta[name="theme-color"]').content = effective === 'dark' ? '#09090b' : '#faf9f8';
+  $('#theme').value = theme;
+  $('#themeIcon').setAttribute('href', '#' + (theme === 'auto' ? 'auto' : theme === 'light' ? 'sun' : 'moon'));
+}
+
+const form = $('#brief');
+const submit = form.querySelector('[data-t="send"]');
+const status = form.querySelector('output');
+let sending = false;
+let formState = '';
+
+function updateFormStatus() {
+  submit.textContent = tr(sending ? 'pending' : 'send');
+  status.textContent = formState ? tr(formState) : '';
+}
+function translate() {
+  document.documentElement.lang = lang;
+  $('#lang').value = lang;
+  $('#locale').textContent = lang === 'tg' ? 'TJ' : lang.toUpperCase();
+  all('[data-t]').forEach(node => { node.textContent = tr(node.dataset.t); });
+  $('#prev').setAttribute('aria-label', tr('prev'));
+  $('#next').setAttribute('aria-label', tr('next'));
+  $('.menu').setAttribute('aria-label', t('Меню|Меню|Menu'));
+  $('#demo').href = $('.quick').href = wa(tr('want'));
+  $('#socialWA').href = wa(t('Здравствуйте! Хочу обсудить сайт.|Салом! Мехоҳам сомонаро муҳокима кунам.|Hello! I’d like to discuss a website.'), '992942666555');
+  showProjects();
+  showTrust();
+  showPricing();
+  updateFormStatus();
+}
+
+$('#lang').addEventListener('change', event => {
+  lang = event.target.value;
+  save('lang', lang);
+  translate();
+});
+$('#theme').addEventListener('change', event => {
+  theme = event.target.value;
+  save('theme', theme);
+  applyTheme();
+});
+systemDark.addEventListener('change', applyTheme);
+
+const menu = $('.menu');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  $('#nav').classList.toggle('open', open);
+}
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+$('#nav').addEventListener('click', event => {
+  if (event.target.closest('a')) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;
+  toggleMenu(false);
+  menu.focus();
+});
+
+$('#prev').addEventListener('click', () => displaySlide(slide - 1));
+$('#next').addEventListener('click', () => displaySlide(slide + 1));
+const stage = $('.stage');
+let startX = null;
+let swipeAt = -Infinity;
+stage.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch') startX = event.clientX;
+});
+stage.addEventListener('pointercancel', () => { startX = null; });
+stage.addEventListener('pointerup', event => {
+  if (event.pointerType !== 'touch' || startX === null) return;
+  const distance = event.clientX - startX;
+  startX = null;
+  if (Math.abs(distance) > 44) {
+    swipeAt = performance.now();
+    displaySlide(slide + (distance < 0 ? 1 : -1));
+  }
+});
+stage.addEventListener('click', event => {
+  if (event.detail && performance.now() - swipeAt < 350) event.preventDefault();
+});
+stage.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return;
+  const rect = stage.getBoundingClientRect();
+  stage.style.setProperty('--tilt', ((event.clientX - rect.left) / rect.width - .5) * 8 + 'deg');
+});
+stage.addEventListener('pointerleave', () => stage.style.removeProperty('--tilt'));
+$('.keys').innerHTML = '<i></i>'.repeat(85);
+
+$('#filters').addEventListener('click', event => {
+  const button = event.target.closest('[data-filter]');
+  if (!button) return;
+  filter = Number(button.dataset.filter);
+  showProjects();
+  $('#filters [data-filter="' + filter + '"]').focus();
+});
+$('#plans').addEventListener('change', event => {
+  plan = Number(event.target.value);
+  updateQuote();
+});
+$('#extras').addEventListener('change', event => {
+  const index = Number(event.target.value);
+  if (event.target.checked) extras.add(index);
+  else extras.delete(index);
+  updateQuote();
+});
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const channel = event.submitter?.value;
+  if (channel === 'wa' || channel === 'tg') {
+    const message = ['Somon Digital', ...['name', 'contact', 'message'].map((key, index) =>
+      tr(['name','reply','message'][index]) + ': ' + data.get(key).trim())].join('\n');
+    window.open(channel === 'wa' ? wa(message) : tg(message), '_blank', 'noopener');
+    return;
+  }
+  if (sending) return;
+  sending = true;
+  formState = 'pending';
+  submit.disabled = true;
+  updateFormStatus();
+  const fields = all('#brief input, #brief textarea');
+  fields.forEach(field => { field.readOnly = true; });
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: {Accept: 'application/json'}
+    });
+    if (!response.ok) throw new Error('Form submission rejected');
+    form.reset();
+    formState = 'sent';
+  } catch {
+    formState = 'error';
+  } finally {
+    sending = false;
+    fields.forEach(field => { field.readOnly = false; });
+    submit.disabled = false;
+    updateFormStatus();
+  }
+});
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    $('.quick').classList.toggle('hide', entry.isIntersecting);
+  }, {threshold: .12}).observe($('#contact'));
+}
+
+applyTheme();
+translate();

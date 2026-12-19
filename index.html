@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Somon Digital — веб-студия в Душанбе. Создаём современные сайты, лендинги и интернет-решения для бизнеса.">
+    <meta name="description" content="Somon Digital — веб-студия в Душанбе. Сайты для бизнеса от 800 TJS. Живое демо за 24–48 часов. Платите, только если результат вас устраивает.">
     <meta name="keywords" content="Somon Digital, веб-студия Душанбе, создание сайтов, сайты для бизнеса, лендинг Душанбе">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="3aWYWDZRUfs9sXBfUZCZFAQHwFVxl2AW56dnwpcOcHw">
     <link rel="canonical" href="https://somondigital.com/">
-    <meta name="theme-color" content="#080c1c">
+    <meta name="theme-color" content="#09090b">
     <title>Somon Digital — веб-студия в Душанбе | Создание сайтов</title>
     <script type="application/ld+json">
       {
@@ -31,262 +31,135 @@
       }
     </script>
     <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css">
-    <script defer src="app.js">
-    </script>
+    <link rel="stylesheet" href="style.css?v=demo3">
+    <script defer src="app.js?v=demo3"></script>
   </head>
-  <body><a class="skip" href="#main" data-i="skip">К содержанию</a>
-    <div id="progress">
-    </div>
-    <header class="header">
-      <div class="nav wrap"><a class="brand" href="#home"><img src="assets/brand.png" alt="" width="48" height="40"><span>Somon<span class="brand-accent">Digital.</span></span></a>
-        <nav id="nav" aria-label="Navigation"><a href="#home" data-i="home">Главная</a><a href="#services" data-i="services">Услуги</a><a href="#work" data-i="work">Проекты</a><a href="#about" data-i="about">О нас</a><a href="#contact" data-i="contact">Контакты</a>
+  <body>
+    <a class="skip" href="#main" data-t="skip">К содержанию</a>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="mark" viewBox="0 0 44 40"><path fill="currentColor" stroke="none" d="M43 2H19Q13 2 9 7L3 15Q-1 22 8 22H23L19 27H7L0 37H21Q27 37 31 32L38 23Q43 16 33 16H18L22 11H36Z"/></symbol>
+      <symbol id="chat" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 4 4l-6 1z"/><path fill="currentColor" stroke="none" d="M8 6.6c-.7 0-1.5 1.1-1.5 2.3 0 3 4.6 7.9 8.4 8 1.5 0 2.5-1.2 2.5-2.4 0-.4-2.8-1.8-3.1-1.6l-1.3 1.4q-2.6-1.2-3.8-3.7l1-1.3c.2-.3-.9-2.7-1.2-2.7z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></symbol>
+      <symbol id="auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3v18a9 9 0 0 0 0-18Z"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>Somon Digital</a>
+        <nav id="nav">
+          <a href="#work" data-t="work">Проекты</a>
+          <a href="#pricing" data-t="pricing">Тарифы</a>
+          <a href="#about" data-t="about">О нас</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact" data-t="contact">Контакты</a>
         </nav>
-        <div class="settings"><select id="lang" aria-label="Language"><option value="ru">RU</option><option value="tg">TJ</option><option value="en">EN</option></select><select id="theme" aria-label="Theme"><option value="dark" data-i="dark">Тёмная</option><option value="light" data-i="light">Светлая</option><option value="auto" data-i="auto">Авто</option></select>
-      </div><a class="button primary nav-cta" href="#contact" data-i="order">Заказать сайт</a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+        <div class="tools">
+          <label class="picker"><span id="locale">RU</span>⌄<select id="lang" aria-label="Язык / Забон / Language"><option value="ru">RU</option><option value="tg">TJ</option><option value="en">EN</option></select></label>
+          <label class="picker"><svg aria-hidden="true"><use id="themeIcon" href="#moon"/></svg><select id="theme" aria-label="Тема / Мавзӯъ / Theme"><option value="dark" data-t="dark">Тёмная</option><option value="light" data-t="light">Светлая</option><option value="auto" data-t="auto">Авто</option></select></label>
+          <a class="btn top" href="#contact" data-t="discuss">Обсудить проект</a>
+          <button class="menu" aria-label="Меню / Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+        </div>
       </div>
     </header>
     <main id="main">
-      <section id="home" class="hero">
-        <div class="atmosphere" aria-hidden="true">
-          <div class="aurora a1">
+      <section id="home">
+        <div class="wrap hero">
+          <div class="copy">
+            <div class="label" data-t="kicker">Независимая веб-студия • Душанбе</div>
+            <h1><span data-t="headline">Сайты, которые</span> <em data-t="accent">продают.</em></h1>
+            <p data-t="intro">Сначала делаем живое демо за 24–48 часов. Платите только если результат вас устраивает.</p>
+            <div class="actions">
+              <a class="btn hot" id="demo" href="https://wa.me/992066777704" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg><span data-t="demo">Получить бесплатное демо</span></a>
+              <a class="btn ghost" href="#work"><span data-t="see">Смотреть работы</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="showcase">
+            <div class="stage">
+              <div class="laptop">
+                <a class="screen" id="screen" href="https://hiloli-sumka.netlify.app/" target="_blank" rel="noopener"><img fetchpriority="high" alt="VELORA" src="assets/velora.webp"></a>
+                <div class="deck"><div class="keys"></div><div class="pad"></div></div>
+                <div class="edge"></div>
+              </div>
+            </div>
+            <div class="carousel">
+              <button id="prev" aria-label="Назад"><svg><use href="#arrow"/></svg></button>
+              <div class="slideName"><span aria-live="polite" id="current">VELORA</span><div class="track"><i></i></div></div>
+              <small><b id="number">01</b> / 07</small>
+              <button id="next" aria-label="Вперёд"><svg><use href="#arrow"/></svg></button>
+            </div>
+          </div>
         </div>
-        <div class="aurora a2">
-        </div>
-        <div class="gridfloor">
-        </div><canvas id="particles"></canvas>
-        </div>
-        <div class="wrap hero-inner">
-          <div class="hero-copy">
-            <div class="eyebrow"><span></span><span data-i="kicker">НЕЗАВИСИМАЯ ВЕБ-СТУДИЯ · ДУШАНБЕ</span>
-        </div>
-        <h1><span data-i="headline">Создаём сайты,</span><br><em data-i="headline2">которые впечатляют.</em>
-        </h1>
-        <p data-i="intro">Создаём сайты для бизнеса в Душанбе и по всему Таджикистану: индивидуальный дизайн, удобная версия для телефона и прямая связь с разработчиками.
-        </p>
-        <div class="actions"><a class="button primary" href="#contact" data-i="order">Заказать сайт</a><a class="button outline" href="#work" data-i="see">Смотреть работы ↓</a>
-        </div>
-        <div class="hero-note" data-i="note">Индивидуальный дизайн · Адаптивность · Чистый код
-        </div>
-        </div>
-        <div class="stage" id="stage">
-          <div class="orbit o1">
-        </div>
-        <div class="orbit o2">
-        </div>
-        <div class="orbit o3">
-        </div>
-        <div class="device" id="device">
-          <div class="display">
-            <div class="screen" id="screen">
-        </div>
-        </div>
-        <div class="keyboard">
-        </div>
-        <div class="lip">
-        </div>
-        </div>
-        <div class="float-chip chip1"><b>⌘</b><span data-i="dev">Разработка</span>
-        </div>
-        <div class="float-chip chip2"><b>✦</b><span data-i="motion">Дизайн</span>
-        </div>
-        <div class="float-chip chip3"><b>▱</b><span data-i="adapt">Адаптивность</span>
-        </div>
-        <div class="scene-meta"><span id="sceneName">VELORA</span><span id="sceneCount">01 / 07</span>
-        </div>
-        </div>
-        <div class="scene-controls"><button id="prev" class="arrow" aria-label="Previous project">←</button>
-          <div id="scenes" class="scenes">
-        </div><button id="next" class="arrow" aria-label="Next project">→</button><button id="play" class="arrow" aria-label="Pause slideshow">Ⅱ</button>
-        <div class="scene-action"><a id="sceneLink" href="https://hiloli-sumka.netlify.app/" target="_blank" rel="noopener" data-i="live">Сайт</a>
-          <div class="track"><i id="sceneProgress"></i>
-        </div>
-        </div>
-        </div>
+        <div class="wrap trust">
+          <div><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><div><strong>7+</strong><span data-t="live">живых проектов</span></div></div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.4"/></svg><div><strong data-t="price">от 800 TJS</strong><span data-t="start">стоимость сайта</span></div></div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5ZM8 12l3 3 5-6"/></svg><div><strong>0%</strong><span data-t="prepay">предоплаты за демо</span></div></div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><div><strong>RU / TJ / EN</strong><span data-t="languages">языки общения</span></div></div>
         </div>
       </section>
-      <div class="wrap benefits reveal">
-        <div><strong>07</strong><span data-i="demoCount">сайтов в портфолио</span>
-      </div>
-      <div><strong>03</strong><span data-i="languages">языка интерфейса</span>
-      </div>
-      <div><strong>02</strong><span data-i="teamCount">разработчика в команде</span>
-      </div>
-      <div><strong>∞</strong><span data-i="ideas">пространство для идей</span>
-      </div>
-      </div>
-      <section id="services" class="section wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow"><span></span><span data-i="services">Услуги</span>
-        </div>
-        <h2 data-i="servicesTitle">Цифровые решения.<br>Без шаблонного подхода.
-        </h2>
-        </div>
-        <p data-i="servicesDesc">От первой идеи до готового сайта — продумываем дизайн, логику и каждую деталь интерфейса.
-        </p>
-        </div>
-        <div class="service-grid" id="serviceGrid">
+      <section class="wrap block" id="work">
+        <div class="label" data-t="portfolio">Портфолио</div>
+        <h2 data-t="selected">Избранные проекты</h2>
+        <div class="filters" id="filters"></div>
+        <div id="projects" class="grid"></div>
+        <noscript><a href="https://hiloli-sumka.netlify.app/">VELORA</a> · <a href="https://hiloli-florea.netlify.app/">FLOREA</a> · <a href="https://hiloli-uvelir.netlify.app/">AURUM JEWELS</a> · <a href="https://hiloli-fabric.netlify.app/">Шириниҳои Шафоат</a> · <a href="https://hiloli-resto.netlify.app/">MERVE</a> · <a href="https://hiloli-denta-demo.netlify.app/">DentaNur</a> · <a href="https://hiloli-coffee-demo.netlify.app/">COFFEE LUXE</a></noscript>
+      </section>
+      <section class="wrap block" id="risk">
+        <div class="label" data-t="approach">Наш подход</div>
+        <h2 data-t="risk">Как мы снижаем риски</h2>
+        <div class="grid" id="compare"></div>
+      </section>
+      <section class="wrap block" id="pricing">
+        <div class="label" data-t="pricing">Тарифы</div>
+        <h2 data-t="choose">Сколько стоит сайт?</h2>
+        <p data-t="estimate">Цены и сроки ориентировочные. Выберите пакет и дополнительные функции, чтобы получить расчёт.</p>
+        <div id="plans"></div>
+        <div class="panel calculator">
+          <div id="extras"></div>
+          <div><span data-t="total">Предварительная стоимость</span><strong id="sum" aria-live="polite">800 TJS</strong>
+          <div class="quote-actions">
+            <a class="btn hot" id="quote" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg><span data-t="quote">Отправить расчёт в WhatsApp</span></a>
+            <a class="btn ghost" id="quoteTelegram" target="_blank" rel="noopener" data-t="quoteTg">Отправить расчёт в Telegram</a>
+          </div></div>
         </div>
       </section>
-      <section id="work" class="section portfolio">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <div>
-              <div class="eyebrow"><span></span><span data-i="work">Проекты</span>
-        </div>
-        <h2 data-i="workTitle">Не просто обещания.<br>Посмотрите сами.
-        </h2>
-        </div>
-        <p data-i="workDesc">Семь сайтов в разных направлениях. Откройте сайт и оцените дизайн в действии.
-        </p>
-        </div>
-        <div id="filters" class="filters" aria-label="Project filters">
-        </div>
-        <div id="projects" class="project-grid">
-        </div>
-        </div>
+      <section class="wrap block" id="about">
+        <div class="label" data-t="about">О нас</div>
+        <h2 data-t="team">Два разработчика из Душанбе</h2>
+        <p data-t="direct">Работаем онлайн по всему миру. От первой идеи до запуска вы общаетесь напрямую с теми, кто делает сайт.</p>
+        <div class="grid" id="people"></div>
       </section>
-      <div class="ticker" aria-hidden="true">
-        <div>HTML<b>✦</b>CSS<b>✦</b>JAVASCRIPT<b>✦</b>UI / UX<b>✦</b>MOTION<b>✦</b>RESPONSIVE<b>✦</b>HTML<b>✦</b>CSS<b>✦</b>JAVASCRIPT<b>✦</b>UI / UX<b>✦</b>MOTION<b>✦</b>RESPONSIVE<b>✦</b>
-      </div>
-      </div>
-      <section id="about" class="section wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow"><span></span><span data-i="about">О нас</span>
-        </div>
-        <h2 data-i="aboutTitle">Два разработчика.<br>Одна большая идея.
-        </h2>
-        </div>
-        <p data-i="aboutDesc">SomonDigital — независимая команда из Таджикистана. Соединяем эстетику, удобство и технологии, чтобы сделать интернет лучше для вашего бизнеса.
-        </p>
-        </div>
-        <div class="about-grid">
-          <div class="brand-panel reveal"><img src="assets/brand.png" alt="SomonDigital 3D logo"><span>SOMONDIGITAL.COM</span>
-        </div>
-        <div class="value-panel reveal">
-          <h3 data-i="values">Что важно для нас
-          </h3>
-          <div id="values">
-        </div>
-        </div>
-        </div>
-        <h3 class="process-title" data-i="process">Как мы работаем
-        </h3>
-        <div id="steps" class="steps">
-        </div>
+      <section class="wrap block" id="reviews">
+        <div class="label" data-t="reviews">Отзывы</div>
+        <div id="messages" class="grid"></div>
       </section>
-      <section id="pricing" class="section wrap">
-        <div class="calculator reveal">
-          <div>
-            <div class="eyebrow"><span></span><span data-i="estimate">Калькулятор</span>
-        </div>
-        <h2 data-i="calcTitle">Сколько стоит ваш сайт?
-        </h2>
-        <p data-i="calcDesc">Выберите формат и дополнительные функции. Расчёт ориентировочный и не является публичной офертой.
-        </p>
-        </div>
-        <div class="calc-controls">
-          <label for="kind" data-i="kind">Тип сайта
-          </label><select id="kind"><option value="0" data-i="landing">Лендинг</option><option value="1" data-i="corporate">Корпоративный сайт</option><option value="2" data-i="shop">Интернет-магазин</option></select>
-          <label class="check">
-            <input type="checkbox" id="multi"><span data-i="multi">Мультиязычность</span>
-          </label>
-          <label class="check">
-            <input type="checkbox" id="anim"><span data-i="animation">Расширенные анимации</span>
-          </label>
-          <div class="estimate">
-            <small data-i="from">Ориентир от
-            </small><strong id="total">800 TJS</strong>
-        </div><a class="button primary" href="#contact" id="estimateBtn" data-i="discuss">Обсудить стоимость</a>
-        </div>
-        </div>
+      <section class="wrap block" id="faq">
+        <div class="label">FAQ</div><h2 data-t="faq">Вопросы и гарантии</h2>
+        <div id="questions"></div>
       </section>
-      <section class="section wrap faq">
-        <div class="section-head reveal">
-          <h2 data-i="faqTitle">Частые вопросы.
-          </h2>
-          <p data-i="faqDesc">Всё важное перед началом проекта.
-          </p>
+      <section class="wrap block grid" id="contact">
+        <div><div class="label" data-t="contact">Контакты</div>
+          <h2 data-t="talk">Обсудим ваш сайт?</h2>
+          <p data-t="brief">Расскажите о бизнесе и о том, что должен уметь сайт. Подготовим живое демо за 24–48 часов.</p>
+          <div class="social">
+            <a id="socialWA" href="https://wa.me/992942666555">WhatsApp</a>
+            <a href="https://t.me/+992942666555">Telegram</a>
+            <a href="https://www.instagram.com/somon_digital.tj/">Instagram</a>
+            <a href="https://tiktok.com/@somondigital.com">TikTok</a>
+          </div>
         </div>
-        <div id="faq">
-        </div>
-      </section>
-      <section id="contact" class="section wrap">
-        <div class="contact-panel reveal">
-          <div>
-            <div class="eyebrow"><span></span><span data-i="contact">Контакты</span>
-        </div>
-        <h2 data-i="contactTitle">Давайте создадим<br>что-то особенное.
-        </h2>
-        <p data-i="contactDesc">Расскажите о своей идее. Подготовьте краткое описание проекта, чтобы начать обсуждение.
-        </p>
-        <p class="location" data-i="location">Душанбе, Таджикистан · Работаем онлайн
-        </p>
-        <div class="contact-socials" aria-label="Связаться с SomonDigital">
-          <a class="contact-social whatsapp-link" href="https://wa.me/992942666555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp">
-            <span aria-hidden="true">◉</span> WhatsApp
-          </a>
-          <a class="contact-social" href="https://t.me/+992942666555" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
-            <span aria-hidden="true">➤</span> Telegram
-          </a>
-          <a class="contact-social" href="https://www.instagram.com/somon_digital.tj/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Instagram">
-            <span aria-hidden="true">◎</span> Instagram
-          </a>
-          <a class="contact-social" href="https://tiktok.com/@somondigital.com" target="_blank" rel="noopener noreferrer" aria-label="Открыть TikTok">
-            <span aria-hidden="true">♪</span> TikTok
-          </a>
-        </div>
-        </div>
-        <form id="brief" action="https://formspree.io/f/xzegvnne" method="POST">
-          <label for="name" data-i="name">Ваше имя
-          </label>
-          <input id="name" name="name" required maxlength="100" autocomplete="name">
-          <label for="reply" data-i="reply">Контакт для связи
-          </label>
-          <input id="reply" name="contact" required maxlength="200" autocomplete="off">
-          <label for="message" data-i="message">Расскажите о проекте
-          </label>
-          <textarea id="message" name="message" rows="4" required maxlength="2000">
-          </textarea><div class="brief-actions"><button class="button primary" type="submit">Оставить заявку</button><button class="button brief-whatsapp" id="briefWhatsApp" type="button">Написать в WhatsApp</button></div>
-          <small>Нажмите «Оставить заявку» — сообщение придёт на почту. Или отправьте его через WhatsApp.
-          </small>
-          <output id="formStatus" aria-live="polite">
-          </output>
+        <form class="panel" id="brief" action="https://formspree.io/f/xzegvnne" method="POST">
+          <label><span data-t="name">Ваше имя</span><input name="name" required maxlength="100" autocomplete="name"></label>
+          <label><span data-t="reply">Телефон, почта или ник</span><input name="contact" required maxlength="200"></label>
+          <label><span data-t="message">О проекте</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+          <button class="btn hot" type="submit" data-t="send">Оставить заявку</button>
+          <div class="channels"><button class="btn ghost" type="submit" value="wa">WhatsApp</button><button class="btn ghost" type="submit" value="tg">Telegram</button></div>
+          <small data-t="notice">Заявка отправляется через Formspree. В мессенджере подтвердите отправку сообщения.</small>
+          <output aria-live="polite"></output>
         </form>
-        </div>
       </section>
     </main>
-    <footer class="footer">
-      <div class="wrap footer-grid">
-        <div><a class="brand" href="#home"><img src="assets/brand.png" alt=""><span>Somon<span class="brand-accent">Digital.</span></span></a>
-          <p data-i="footDesc">Дизайн. Разработка. Цифровые решения.
-          </p>
-      </div>
-      <div><strong data-i="nav">Навигация</strong><a href="#services" data-i="services">Услуги</a><a href="#work" data-i="work">Проекты</a><a href="#about" data-i="about">О нас</a>
-      </div>
-      <div><strong data-i="client">Клиентам</strong><a href="#pricing" data-i="estimate">Калькулятор</a><a href="#contact" data-i="order">Заказать сайт</a><button id="privacy" class="text-button" data-i="privacy">Конфиденциальность</button>
-      </div>
-      <div><strong>SomonDigital</strong>
-        <p data-i="location">Душанбе, Таджикистан · Работаем онлайн
-        </p><a href="#home" data-i="top">Наверх</a>
-      </div>
-      </div>
-      <div class="wrap footline"><span>©<span id="year">2026</span>SomonDigital.</span><span data-i="concept">Портфолио студии</span>
-      </div>
-    </footer>
-    <dialog id="modal"><button class="close" id="close" aria-label="Close">×</button>
-      <div id="modalBody">
-      </div>
-    </dialog>
-    <noscript>
-      <p>Для интерактивных функций включите JavaScript. Проекты:<a href="https://hiloli-sumka.netlify.app/">VELORA</a>·<a href="https://hiloli-florea.netlify.app/">FLOREA</a>·<a href="https://hiloli-uvelir.netlify.app/">AURUM</a>·<a href="https://hiloli-fabric.netlify.app/">Fabric</a>·<a href="https://hiloli-resto.netlify.app/">MERVE</a>·<a href="https://hiloli-denta-demo.netlify.app/">Denta</a>·<a href="https://hiloli-coffee-demo.netlify.app/">Coffee Luxe</a>
-      </p>
-    </noscript>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
-    </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js">
-    </script>
+    <footer class="wrap"><a class="brand" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>Somon Digital</a><a href="#work" data-t="work">Проекты</a><a href="#pricing" data-t="pricing">Тарифы</a><a href="#faq">FAQ</a><span>© Somon Digital</span></footer>
+    <a class="quick" href="https://wa.me/992066777704" aria-label="WhatsApp"><svg><use href="#chat"/></svg></a>
   </body>
 </html>
