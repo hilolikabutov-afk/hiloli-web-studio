@@ -110,16 +110,112 @@ const cases = [
 const projectURL = project => 'https://' + project.host + '.netlify.app/';
 const desktopImage = project => 'assets/' + project.img + (project.img === 'denta' ? '.png' : '.webp');
 
-function displaySlide(index) {
-  slide = (index + projects.length) % projects.length;
+const showcaseColors = {
+  velora: ['#c7a1ff', '#97b5ff'],
+  florea: ['#80eac3', '#ffabce'],
+  aurum: ['#f8cf7f', '#ffe4b0'],
+  fabric: ['#ffb696', '#ffefc5'],
+  merve: ['#ff8ba7', '#ffa698'],
+  denta: ['#85ebfb', '#99baff'],
+  coffee: ['#efb785', '#ffd2a9']
+};
+const hero = $('#home');
+const slideScreen = $('.screen-view');
+const stepGroup = $('.showcase-steps');
+const play = $('#showcasePlay');
+let paused = reduced.matches;
+let visible = true;
+let progress;
+let requested = 0;
+let requestId = 0;
+const sceneLayers = [$('.hero-light'), $('.demo-light')].map(parent =>
+  projects.map(project => {
+    const layer = document.createElement('i');
+    const [key, fill] = showcaseColors[project.img];
+    layer.style.setProperty('--scene-key', key);
+    layer.style.setProperty('--scene-fill', fill);
+    parent.append(layer);
+    return layer;
+  })
+);
+const steps = projects.map((project, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', project.name);
+  button.style.setProperty('--scene-key', showcaseColors[project.img][0]);
+  button.innerHTML = '<span class="showcase-segment" aria-hidden="true"><i></i></span>';
+  button.addEventListener('click', () => displaySlide(index));
+  stepGroup.append(button);
+  return button;
+});
+
+function syncShowcase() {
+  const playing = visible && !document.hidden && !paused;
+  if (progress && progress.playState !== 'finished') {
+    if (playing) progress.play();
+    else progress.pause();
+  }
+  hero.classList.toggle('showcase-idle', !playing);
+  play.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+  play.setAttribute('aria-label', paused
+    ? t('Запустить слайдер|Оғози слайдер|Play slideshow')
+    : t('Приостановить слайдер|Таваққуфи слайдер|Pause slideshow'));
+}
+
+function startProgress() {
+  progress?.cancel();
+  progress = steps[slide].querySelector('i').animate(
+    [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}],
+    {duration:5000, easing:'linear', fill:'forwards'}
+  );
+  progress.onfinish = () => displaySlide(slide + 1);
+  syncShowcase();
+}
+
+function updateSlide() {
   const project = projects[slide];
-  const img = $('#screen img');
   $('#screen').href = projectURL(project);
-  img.alt = $('#current').textContent = project.name;
-  img.src = desktopImage(project);
+  $('#current').textContent = project.name;
   $('#number').textContent = String(slide + 1).padStart(2, '0');
-  $('.track i').style.width = (slide + 1) / projects.length * 100 + '%';
-  if (!reduced.matches) img.animate([{opacity: .5}, {opacity: 1}], {duration: 280});
+  sceneLayers.forEach(layers => layers.forEach((layer, index) => {
+    layer.classList.toggle('is-active', index === slide);
+  }));
+  steps.forEach((button, index) => {
+    button.setAttribute('aria-current', String(index === slide));
+  });
+  startProgress();
+}
+
+async function displaySlide(index) {
+  const id = ++requestId;
+  requested = (index + projects.length) % projects.length;
+  if (requested === slide) {
+    startProgress();
+    return;
+  }
+  progress?.cancel();
+  progress = undefined;
+  const project = projects[requested];
+  const image = new Image();
+  image.src = desktopImage(project);
+  image.alt = project.name;
+  try {
+    await image.decode();
+  } catch {
+    if (id === requestId) {
+      requested = slide;
+      startProgress();
+    }
+    return;
+  }
+  if (id !== requestId) return;
+  const previous = slideScreen.lastElementChild;
+  slideScreen.replaceChildren(previous, image);
+  previous.alt = '';
+  if (reduced.matches) previous.remove();
+  else image.animate([{opacity:0}, {opacity:1}], {duration:900, easing:'ease'}).onfinish = () => previous.remove();
+  slide = requested;
+  updateSlide();
 }
 
 function showProjects() {
@@ -270,6 +366,8 @@ function translate() {
   all('[data-t]').forEach(node => { node.textContent = tr(node.dataset.t); });
   $('#prev').setAttribute('aria-label', tr('prev'));
   $('#next').setAttribute('aria-label', tr('next'));
+  stepGroup.setAttribute('aria-label', tr('work'));
+  syncShowcase();
   $('.menu').setAttribute('aria-label', t('Меню|Меню|Menu'));
   $('#demo').href = $('.quick').href = wa(tr('want'));
   $('#socialWA').href = wa(t('Здравствуйте! Хочу обсудить сайт.|Салом! Мехоҳам сомонаро муҳокима кунам.|Hello! I’d like to discuss a website.'), '992942666555');
@@ -306,8 +404,17 @@ document.addEventListener('keydown', event => {
   menu.focus();
 });
 
-$('#prev').addEventListener('click', () => displaySlide(slide - 1));
-$('#next').addEventListener('click', () => displaySlide(slide + 1));
+$('#prev').addEventListener('click', () => displaySlide(requested - 1));
+$('#next').addEventListener('click', () => displaySlide(requested + 1));
+play.addEventListener('click', () => {
+  paused = !paused;
+  syncShowcase();
+});
+document.addEventListener('visibilitychange', syncShowcase);
+reduced.addEventListener('change', () => {
+  paused = reduced.matches;
+  syncShowcase();
+});
 const stage = $('.stage');
 let startX = null;
 let swipeAt = -Infinity;
@@ -321,7 +428,7 @@ stage.addEventListener('pointerup', event => {
   startX = null;
   if (Math.abs(distance) > 44) {
     swipeAt = performance.now();
-    displaySlide(slide + (distance < 0 ? 1 : -1));
+    displaySlide(requested + (distance < 0 ? 1 : -1));
   }
 });
 stage.addEventListener('click', event => {
@@ -390,9 +497,14 @@ form.addEventListener('submit', async event => {
 });
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncShowcase();
+  }).observe($('.showcase'));
+  new IntersectionObserver(([entry]) => {
     $('.quick').classList.toggle('hide', entry.isIntersecting);
   }, {threshold: .12}).observe($('#contact'));
 }
 
 applyTheme();
 translate();
+updateSlide();

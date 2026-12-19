@@ -31,8 +31,8 @@
       }
     </script>
     <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css?v=demo3">
-    <script defer src="app.js?v=demo3"></script>
+    <link rel="stylesheet" href="style.css?v=showcase1">
+    <script defer src="app.js?v=showcase1"></script>
   </head>
   <body>
     <a class="skip" href="#main" data-t="skip">К содержанию</a>
@@ -64,29 +64,34 @@
     </header>
     <main id="main">
       <section id="home">
+        <div class="hero-light" aria-hidden="true"></div>
         <div class="wrap hero">
           <div class="copy">
             <div class="label" data-t="kicker">Независимая веб-студия • Душанбе</div>
             <h1><span data-t="headline">Сайты, которые</span> <em data-t="accent">продают.</em></h1>
             <p data-t="intro">Сначала делаем живое демо за 24–48 часов. Платите только если результат вас устраивает.</p>
             <div class="actions">
-              <a class="btn hot" id="demo" href="https://wa.me/992066777704" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg><span data-t="demo">Получить бесплатное демо</span></a>
+              <a class="btn hot" id="demo" href="https://wa.me/992066777704" target="_blank" rel="noopener"><span class="demo-light" aria-hidden="true"></span><svg aria-hidden="true"><use href="#chat"/></svg><span data-t="demo">Получить бесплатное демо</span></a>
               <a class="btn ghost" href="#work"><span data-t="see">Смотреть работы</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </div>
           <div class="showcase">
             <div class="stage">
+              <div class="laptop-float">
               <div class="laptop">
-                <a class="screen" id="screen" href="https://hiloli-sumka.netlify.app/" target="_blank" rel="noopener"><img fetchpriority="high" alt="VELORA" src="assets/velora.webp"></a>
+                <a class="screen" id="screen" href="https://hiloli-sumka.netlify.app/" target="_blank" rel="noopener"><span class="screen-view"><img fetchpriority="high" alt="VELORA" src="assets/velora.webp"></span></a>
                 <div class="deck"><div class="keys"></div><div class="pad"></div></div>
                 <div class="edge"></div>
               </div>
+              </div>
             </div>
             <div class="carousel">
-              <button id="prev" aria-label="Назад"><svg><use href="#arrow"/></svg></button>
-              <div class="slideName"><span aria-live="polite" id="current">VELORA</span><div class="track"><i></i></div></div>
+              <button id="prev" aria-label="Назад"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <div class="slideName"><span id="current">VELORA</span></div>
               <small><b id="number">01</b> / 07</small>
-              <button id="next" aria-label="Вперёд"><svg><use href="#arrow"/></svg></button>
+              <button id="next" aria-label="Вперёд"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button id="showcasePlay" aria-label="Приостановить слайдер"><span aria-hidden="true">Ⅱ</span></button>
+              <div class="showcase-steps" role="group" aria-label="Проекты"></div>
             </div>
           </div>
         </div>
