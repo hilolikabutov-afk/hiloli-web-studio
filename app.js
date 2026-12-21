@@ -8,8 +8,7 @@ const localeCodes = {ru: 'ru-RU', tg: 'tg-TJ', en: 'en-GB'};
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const studio = {
-  whatsapp: '992066777704',
-  telegram: '+992942666555',
+  phone: '992942666555',
   photos: [],
   reviews: []
 };
@@ -84,8 +83,8 @@ const copy = {
   error:'Не удалось отправить заявку. Попробуйте снова или напишите в мессенджере.|Дархост ирсол нашуд. Боз кӯшиш кунед ё дар паёмрасон нависед.|We couldn’t send your enquiry. Try again or use a messenger.'
 };
 const tr = key => t(copy[key]);
-const wa = (message, number = studio.whatsapp) => 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
-const tg = message => 'https://t.me/' + studio.telegram + '?text=' + encodeURIComponent(message);
+const wa = message => 'https://wa.me/' + studio.phone + '?text=' + encodeURIComponent(message);
+const tg = message => 'https://t.me/+' + studio.phone + '?text=' + encodeURIComponent(message);
 
 const niches = ['Все|Ҳама|All','Рестораны и кафе|Тарабхонаҳо ва қаҳвахонаҳо|Restaurants & cafés','Интернет-магазины|Мағозаҳои онлайн|Online stores','Медицина и бизнес|Тиб ва тиҷорат|Healthcare & business'];
 const projects=[
@@ -375,7 +374,7 @@ function translate() {
   syncShowcase();
   $('.menu').setAttribute('aria-label', t('Меню|Меню|Menu'));
   $('#demo').href = $('.quick').href = wa(tr('want'));
-  $('#socialWA').href = wa(t('Здравствуйте! Хочу обсудить сайт.|Салом! Мехоҳам сомонаро муҳокима кунам.|Hello! I’d like to discuss a website.'), '992942666555');
+  $('#socialWA').href = wa(t('Здравствуйте! Хочу обсудить сайт.|Салом! Мехоҳам сомонаро муҳокима кунам.|Hello! I’d like to discuss a website.'));
   showProjects();
   showTrust();
   showPricing();
