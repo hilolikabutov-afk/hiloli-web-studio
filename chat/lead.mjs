@@ -2,22 +2,32 @@ import {services, pick} from './knowledge.mjs';
 import {strings} from './strings.mjs';
 
 let turnstileScript;
-function loadTurnstile() {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  turnstileScript ||= new Promise((resolve, reject) => {
+export function loadTurnstile() {
+  if (turnstileScript) return turnstileScript;
+  if (typeof window.turnstile?.render === 'function') return Promise.resolve(window.turnstile);
+  turnstileScript = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    const callback = 'somonTurnstileLoaded';
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=' + callback;
     script.async = true;
     const timer = setTimeout(fail, 10000);
-    function fail() {
+    function cleanup() {
       clearTimeout(timer);
+      delete window[callback];
+    }
+    function fail() {
+      cleanup();
       script.remove();
       reject(new Error('Turnstile unavailable'));
     }
-    script.onload = () => window.turnstile?.ready(() => {
-      clearTimeout(timer);
+    window[callback] = () => {
+      if (typeof window.turnstile?.render !== 'function') {
+        fail();
+        return;
+      }
+      cleanup();
       resolve(window.turnstile);
-    });
+    };
     script.onerror = fail;
     document.head.append(script);
   }).catch(error => {
