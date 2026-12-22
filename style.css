@@ -34,6 +34,17 @@ nav a:hover,footer>a:hover,.social a:hover{color:var(--red)}
 .ghost:hover,.carousel button:hover{border-color:var(--muted)}
 .down{transform:rotate(90deg);width:18px}
 .quick{display:none}
+.sd-launcher{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:23;
+ display:flex;align-items:center;justify-content:center;gap:3px;min-width:54px;min-height:54px;border-radius:18px;
+ color:#fff;background:linear-gradient(125deg,#2856a9,#583791);border:1px solid #b7cbff92;box-shadow:0 6px 22px #121e5f66}
+.sd-launcher span{font-size:20px}.sd-launcher b{font-size:11px}
+.sd-launcher[aria-expanded="true"]{visibility:hidden}
+.sd-load:not(:empty){position:fixed;right:84px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:23;
+ max-width:calc(100vw - 100px);padding:6px 9px;background:var(--bg);border:1px solid var(--line);border-radius:7px;font-size:13px}
+@media(max-width:800px){
+ .sd-launcher{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .sd-load:not(:empty){bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 #home{
  --hero-ink:#fff;
  --hero-muted:#cbd5e1;

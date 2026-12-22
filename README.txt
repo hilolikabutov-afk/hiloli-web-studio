@@ -1,3 +1,6 @@
+Инструкция для текущей сборки и Somon Digital AI находится в README.md.
+Ниже сохранены примечания о прежней версии сайта.
+
 SomonDigital — Studio / Cinematic Portfolio
 ============================================
 Запуск: распакуйте архив, откройте папку SomonDigital в VS Code и запустите index.html через Live Server (или откройте HTML в браузере). npm и сборка не нужны.

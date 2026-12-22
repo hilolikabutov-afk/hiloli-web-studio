@@ -1,0 +1,9 @@
+dist/
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+!/.dev.vars.example
+/wrangler.local.jsonc
+/wrangler.preview.jsonc
+/worker/wrangler.jsonc

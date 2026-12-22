@@ -1,0 +1,9 @@
+{
+  "name": "somon-digital",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-chat.mjs",
+    "test": "node --test"
+  }
+}

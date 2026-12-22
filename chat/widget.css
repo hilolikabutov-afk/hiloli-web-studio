@@ -1,0 +1,99 @@
+.sd-panel {
+  --sd-bg: #0e1626f5;
+  --sd-text: #f5f7ff;
+  --sd-muted: #c0cde2;
+  --sd-border: #7285ac56;
+  --sd-chip: #26354f;
+  --sd-user: #253d75;
+  --sd-focus: #98b7ff;
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) auto;
+  width: min(420px, calc(100vw - 32px));
+  height: min(700px, calc(100dvh - 104px - env(safe-area-inset-bottom)));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  z-index: 25;
+  color: var(--sd-text);
+  background: var(--sd-bg);
+  border: 1px solid var(--sd-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 65px #05091665;
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  font: 14px/1.45 "Inter","Segoe UI",Arial,sans-serif;
+}
+.sd-panel[open] {display: grid; grid-template-rows: auto auto minmax(0,1fr); animation: sd-appear .2s ease-out}
+[data-theme="light"] .sd-panel {
+  --sd-bg: #f7fafff5;
+  --sd-text: #192339;
+  --sd-muted: #415273;
+  --sd-border: #54689060;
+  --sd-chip: #eaf0fb;
+  --sd-user: #dae5ff;
+  --sd-focus: #395cbd;
+}
+@keyframes sd-appear {from {opacity:0; transform:translateY(8px)}}
+.sd-panel [hidden] {display:none!important}
+.sd-panel :focus-visible {outline:2px solid var(--sd-focus); outline-offset:2px}
+.sd-panel button,.sd-panel summary,.sd-panel select,.sd-panel a {
+  cursor:pointer; min-height:44px; color:inherit;
+}
+.sd-header {
+  position:static; display:flex; align-items:center; gap:8px; min-width:0;
+  padding:8px 10px; background:linear-gradient(110deg,#21447f,#493385);
+  color:#fff; border-bottom:1px solid var(--sd-border); backdrop-filter:none;
+}
+.sd-spark {display:grid; place-items:center; width:32px; height:32px; flex:none; border-radius:12px; background:#ffffff25}
+.sd-header h2 {font-size:clamp(15px,4vw,18px); letter-spacing:-.02em; margin:0 auto 0 0}
+.sd-header button {width:44px; flex:none; border-radius:10px; background:#ffffff14; font-size:23px}
+.sd-toolbar {display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 12px; border-bottom:1px solid var(--sd-border)}
+.sd-toolbar button,.sd-toolbar select {padding:0 8px}
+.sd-panel option {background:var(--sd-chip); color:var(--sd-text)}
+.sd-body {display:flex; flex-direction:column; min-height:0; overflow:auto; padding:0 12px 10px}
+.sd-log {flex:1 1 auto; min-height:90px; overflow:auto; overscroll-behavior:contain; padding:10px 4px 6px}
+.sd-bubble {
+  width:fit-content; max-width:92%; margin:0 0 8px; padding:8px 11px; border-radius:12px;
+  background:var(--sd-chip); overflow-wrap:anywhere; animation:sd-appear .18s ease-out;
+}
+.sd-bubble.sd-user {margin-left:auto; background:var(--sd-user)}
+.sd-bubble p {font:inherit; color:inherit; white-space:pre-wrap; margin:0}
+.sd-bubble small {display:block; color:var(--sd-muted); margin-bottom:4px; font-size:11px}
+.sd-bubble a {display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:3px}
+.sd-indicator {color:var(--sd-muted); font-size:12px; margin:0; min-height:4px}
+.sd-indicator:not(:empty) {padding:4px}
+.sd-shortcuts {flex:none; max-height:132px; overflow:auto; border-color:var(--sd-border)}
+.sd-shortcuts summary {font-size:13px; letter-spacing:0; padding:0 4px}
+.sd-shortcuts summary::after {color:var(--sd-focus)}
+.sd-actions {display:flex; flex-wrap:wrap; gap:4px; padding:0 2px 6px}
+.sd-actions button,.sd-links button,.sd-links a {
+  display:inline-flex; align-items:center; padding:4px 8px; font-size:12px;
+  border:1px solid var(--sd-border); border-radius:10px; background:var(--sd-chip);
+}
+.sd-links {display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:6px 0}
+.sd-contact button {color:var(--sd-text); font-weight:700}
+.sd-composer {display:flex; gap:6px; flex:none}
+.sd-panel input:not([type="checkbox"]),.sd-panel textarea,.sd-lead select {
+  min-width:0; width:100%; min-height:44px; padding:8px; color:inherit;
+  background:var(--sd-chip); border:1px solid var(--sd-border); border-radius:9px; font-size:16px;
+}
+.sd-panel input::placeholder,.sd-privacy {color:var(--sd-muted)}
+.sd-primary {
+  padding:8px 10px; border-radius:9px; background:linear-gradient(120deg,#2853a2,#553995);
+  color:white!important; font-weight:700;
+}
+.sd-privacy {font-size:11px; margin:6px 0 0; flex:none}
+.sd-lead-screen {overflow:auto; min-height:0; padding:0 12px 12px; overscroll-behavior:contain}
+.sd-lead {display:grid; gap:8px}
+.sd-lead label {display:grid; gap:4px; font-weight:500}
+.sd-lead-pair {display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr))}
+.sd-lead .sd-consent {display:flex; align-items:center; gap:8px; min-height:44px; font-size:12px}
+.sd-consent input {width:20px;height:20px;flex:none; accent-color:#575acb}
+.sd-lead textarea {resize:vertical}
+.sd-back {padding:4px 8px}
+#sd-lead-status {margin:6px 0; font-size:13px;color:var(--sd-muted);overflow-wrap:anywhere}
+@media (max-width:800px) {
+  .sd-panel {inset:auto max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) auto;
+    width:min(420px,calc(100vw - 16px)); height:min(690px,calc(100dvh - 24px - env(safe-area-inset-bottom)))}
+}
