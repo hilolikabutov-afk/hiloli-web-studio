@@ -235,9 +235,10 @@ function showProjects() {
     return '<article class="project"><a class="preview" href="' + url + '" target="_blank" rel="noopener" style="--tint:' + project.color + '">' +
       '<img class="desktop" loading="lazy" decoding="async" src="' + desktopImage(project) + '" alt="' + project.name + '">' +
       '<img class="mobile" loading="lazy" decoding="async" src="assets/' + project.img + '-mobile.webp" alt="">' +
-      '</a><section><small>' + t('Концепт|Намуна|Concept') + ' · ' + t(niches[category]) + '</small><h3>' + project.name + '</h3><dl>' +
+      '</a><section><small>' + t('Концепт|Намуна|Concept') + ' · ' + t(niches[category]) + '</small><h3>' + project.name + '</h3>' +
+      '<details class="project-details"><summary>' + t('Подробнее|Муфассал|Details') + '</summary><dl>' +
       details.map((detail, i) => '<dt>' + t(labels[i]) + '</dt><dd>' + t(detail) + '</dd>').join('') +
-      '</dl><div class="actions"><a class="btn ghost" href="' + url + '" target="_blank" rel="noopener">' + tr('open') +
+      '</dl></details><div class="actions"><a class="btn ghost" href="' + url + '" target="_blank" rel="noopener">' + tr('open') +
       '</a><a class="textlink" href="' + wa(example) + '" target="_blank" rel="noopener">' + tr('similar') + ' →</a></div></section></article>';
   }).join('');
 }
@@ -445,6 +446,26 @@ stage.addEventListener('pointermove', event => {
 });
 stage.addEventListener('pointerleave', () => stage.style.removeProperty('--tilt'));
 $('.keys').innerHTML = '<i></i>'.repeat(85);
+
+const hoverCards = '.project, .plan, #compare .panel, #people .role';
+const main = $('#main');
+main.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+  const card = event.target.closest(hoverCards);
+  if (!card) return;
+  card.classList.add('card-hover');
+  if (reduced.matches) return;
+  const {left, top, width, height} = card.getBoundingClientRect();
+  const x = (event.clientX - left) / width - .5;
+  const y = (event.clientY - top) / height - .5;
+  card.style.setProperty('--card-tilt', `rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`);
+});
+main.addEventListener('pointerout', event => {
+  const card = event.target.closest(hoverCards);
+  if (!card || card.contains(event.relatedTarget)) return;
+  card.classList.remove('card-hover');
+  card.style.removeProperty('--card-tilt');
+});
 
 $('#filters').addEventListener('click', event => {
   const button = event.target.closest('[data-filter]');
