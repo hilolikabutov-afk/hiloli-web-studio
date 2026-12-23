@@ -442,10 +442,23 @@ stage.addEventListener('click', event => {
 stage.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || reduced.matches) return;
   const rect = stage.getBoundingClientRect();
-  stage.style.setProperty('--tilt', ((event.clientX - rect.left) / rect.width - .5) * 8 + 'deg');
+  const x = (event.clientX - rect.left) / rect.width - .5;
+  const y = (event.clientY - rect.top) / rect.height - .5;
+  stage.style.setProperty('--laptop-tilt', `rotateX(${-y * 8}deg) rotateY(${x * 12}deg)`);
 });
-stage.addEventListener('pointerleave', () => stage.style.removeProperty('--tilt'));
-$('.keys').innerHTML = '<i></i>'.repeat(85);
+stage.addEventListener('pointerleave', () => stage.style.removeProperty('--laptop-tilt'));
+const keyRows = [
+  'esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 ⏻',
+  '` 1 2 3 4 5 6 7 8 9 0 - = ⌫',
+  'tab Q W E R T Y U I O P [ ] \\',
+  'caps A S D F G H J K L ; ’ enter',
+  'shift Z X C V B N M , . / shift',
+  'fn ctrl alt ⌘ space ⌘ alt ← ↑ ↓ →'
+];
+$('.keys').innerHTML = keyRows.map(row => '<div>' + row.split(' ').map(key => {
+  const size = key === 'space' ? ' class="key-space"' : key.length > 1 ? ' class="key-wide"' : '';
+  return '<span' + size + '>' + (key === 'space' ? '' : key) + '</span>';
+}).join('') + '</div>').join('');
 
 const hoverCards = '.project, .plan, #compare .panel, #people .role';
 const main = $('#main');
