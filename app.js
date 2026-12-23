@@ -45,18 +45,18 @@ const copy = {
   kicker:'Независимая веб-студия • Душанбе|Веб-студияи мустақил • Душанбе|Independent web studio • Dushanbe',
   headline:'Сайты, которые|Сомона барои|Websites that',
   accent:'продают.|фурӯш.|sell.',
-  intro:'Сначала делаем живое демо за 24–48 часов. Платите, только если результат вас устраивает.|Дар 24–48 соат намунаи кории сомонаро месозем. Танҳо агар натиҷа писанд ояд, пардохт мекунед.|Try a working demo in 24–48 hours. Pay only if you’re happy with the result.',
-  demo:'Получить бесплатное демо|Гирифтани намунаи ройгон|Get a free demo',
+  intro:'Первый разговор бесплатный. Обсудим задачу, сроки и стоимость. К работе приступим после согласования и предоплаты.|Суҳбати аввал ройгон аст. Вазифа, муҳлат ва нархро муҳокима мекунем. Пас аз мувофиқа ва пешпардохт ба кор шурӯъ мекунем.|The first conversation is free. We’ll discuss your brief, timeline and budget. Work starts once we agree on the project and receive a deposit.',
   see:'Смотреть работы|Дидани корҳо|View our work',
   live:'живых проектов|лоиҳаи фаъол|live projects',
   price:'от 800 TJS|аз 800 TJS|From 800 TJS',
   start:'стоимость сайта|нархи сомона|starting price',
-  prepay:'предоплаты за демо|пешпардохт барои намуна|upfront for the demo',
+  free:'бесплатно|ройгон|free of charge',
+  firstCall:'Первый разговор|Суҳбати аввал|First conversation',
   languages:'языки общения|забони муошират|languages spoken',
   portfolio:'Портфолио|Портфолио|Portfolio',
   selected:'Избранные проекты|Лоиҳаҳои интихобӣ|Selected work',
   approach:'Наш подход|Равиши мо|Our approach',
-  risk:'Как мы снижаем риски|Чӣ тавр хавфро кам мекунем|How we reduce risk',
+  processTitle:'Как мы работаем|Чӣ тавр кор мекунем|How we work',
   choose:'Сколько стоит сайт?|Сомона чанд пул аст?|How much does a website cost?',
   estimate:'Цены и сроки ориентировочные. Выберите пакет и дополнительные функции, чтобы получить расчёт.|Нарх ва муҳлатҳо тахминӣ ҳастанд. Барои ҳисоб баста ва имконоти иловагиро интихоб кунед.|Prices and timelines are estimates. Pick a package and optional features to see your total.',
   total:'Предварительная стоимость|Арзиши тахминӣ|Estimated total',
@@ -67,13 +67,13 @@ const copy = {
   reviews:'Отзывы|Назари муштариён|Client feedback',
   faq:'Вопросы и гарантии|Саволҳо ва кафолатҳо|Questions and guarantees',
   talk:'Обсудим ваш сайт?|Сомонаи шуморо муҳокима кунем?|Let’s talk about your website',
-  brief:'Расскажите о бизнесе и о том, что должен уметь сайт. Подготовим живое демо за 24–48 часов.|Дар бораи тиҷорат ва вазифаҳои сомона нависед. Намунаи кориро дар 24–48 соат омода мекунем.|Tell us about your business and what your website should do. We’ll prepare a working demo in 24–48 hours.',
+  brief:'Расскажите о бизнесе и о том, что должен уметь сайт. На первом бесплатном разговоре обсудим подход, бюджет и сроки.|Дар бораи тиҷорат ва вазифаҳои сомона нависед. Дар суҳбати аввалини ройгон равиш, буҷет ва муҳлатро муҳокима мекунем.|Tell us about your business and what your website should do. We’ll discuss the approach, budget and timeline in a free first conversation.',
   name:'Ваше имя|Номи шумо|Your name',
   reply:'Телефон, почта или ник|Телефон, почта ё номи корбар|Phone, email or username',
   message:'О проекте|Дар бораи лоиҳа|Project details',
   send:'Оставить заявку|Ирсоли дархост|Send enquiry',
   notice:'Заявка отправляется через Formspree. В мессенджере подтвердите отправку сообщения.|Дархост тавассути Formspree фиристода мешавад. Дар паёмрасон ирсолро тасдиқ кунед.|Enquiries go through Formspree. If you choose a messenger, press send in the chat.',
-  want:'Здравствуйте! Хочу получить бесплатное демо сайта для моего бизнеса.|Салом! Намунаи ройгони сомона барои тиҷоратам мехоҳам.|Hi! I’d like a free website demo for my business.',
+  want:'Здравствуйте! Хочу обсудить проект и узнать ориентиры по стоимости и срокам.|Салом! Мехоҳам лоиҳаро муҳокима кунам ва нарху муҳлати тахминиро фаҳмам.|Hello! I’d like to discuss a project and get an idea of the budget and timeline.',
   open:'Открыть живой сайт|Кушодани сомона|Open live site',
   similar:'Хочу так же|Ҳамин гуна мехоҳам|Get a similar site',
   prev:'Предыдущий проект|Лоиҳаи қаблӣ|Previous project',
@@ -283,30 +283,28 @@ function updateQuote() {
   $('#quoteTelegram').href = tg(message);
 }
 
-const comparison = [
-  ['Обычная студия или фрилансер|Студия ё фрилансер|Typical studio or freelancer',
-   'Может потребоваться предоплата, например 50%|Шояд пешпардохт, масалан 50%, талаб шавад|May ask for a deposit, such as 50%',
-   'На старте часто доступны только макеты|Дар аввал аксар вақт танҳо макет дастрас аст|May show mockups at the start',
-   'Сроки и доплаты за правки зависят от исполнителя|Муҳлат ва ҳаққи ислоҳот аз иҷрокунанда вобаста аст|Timelines and revision fees depend on the provider'],
-  ['Somon Digital|Somon Digital|Somon Digital',
-   'Живое демо за 24–48 часов без предоплаты|Намунаи корӣ дар 24–48 соат бе пешпардохт|Working demo in 24–48 hours with no deposit',
-   'Смета с составом работ до оплаты|Ҳисоб бо рӯйхати корҳо пеш аз пардохт|Itemised estimate before payment',
-   'Срок запуска и поддержка согласуются заранее|Муҳлати нашр ва дастгириро пешакӣ мувофиқа мекунем|Launch date and support agreed upfront']
+const workSteps = [
+  ['Первый разговор|Суҳбати аввал|First conversation',
+   'Бесплатно обсудим задачу, функции и бюджет|Вазифа, имконот ва буҷетро ройгон муҳокима мекунем|Discuss your goals, features and budget for free',
+   'Покажем подходящие работы из портфолио|Корҳои мувофиқро аз портфолио нишон медиҳем|See relevant work from our portfolio'],
+  ['Начало работы|Оғози кор|Starting work',
+   'Согласуем объём работ, стоимость и сроки|Ҳаҷми кор, нарх ва муҳлатро мувофиқа мекунем|Agree on the scope, price and timeline',
+   'Приступим после согласования и предоплаты|Пас аз мувофиқа ва пешпардохт ба кор шурӯъ мекунем|Work starts after approval and a deposit']
 ];
 const team = [
   ['D/M','Дизайн и анимация|Дизайн ва аниматсия|Design & motion','Визуальная концепция, интерфейс и анимация сайта.|Консепсияи визуалӣ, интерфейс ва аниматсияи сомона.|Visual direction, interface design and motion.'],
   ['A/C','Архитектура и код|Меъморӣ ва код|Architecture & code','Адаптивная вёрстка, формы, интеграции и запуск.|Тарҳи мутобиқ, шаклҳо, ҳамгироӣ ва нашр.|Responsive development, forms, integrations and launch.']
 ];
 const faq = [
-  ['Когда будет готов сайт?|Сомона кай омода мешавад?|When will my website be ready?','Первое рабочее демо готовим за 24–48 часов. Срок запуска зависит от объёма проекта и готовности материалов.|Намунаи аввалро дар 24–48 соат омода мекунем. Муҳлати нашр аз ҳаҷми кор ва мавод вобаста аст.|The first working demo takes 24–48 hours. Launch depends on the scope and how ready your materials are.'],
+  ['Когда будет готов сайт?|Сомона кай омода мешавад?|When will my website be ready?','Срок разработки зависит от объёма проекта и готовности материалов. Согласуем его до начала работ.|Муҳлати таҳия аз ҳаҷми лоиҳа ва омодагии мавод вобаста аст. Онро пеш аз оғози кор мувофиқа мекунем.|The timeline depends on the scope and how ready your materials are. We agree on it before work starts.'],
   ['Сколько правок входит?|Чанд даври ислоҳот дохил аст?|How many revisions are included?','Количество раундов и объём правок фиксируем в смете до старта платного этапа.|Шумора ва ҳаҷми ислоҳотро пеш аз марҳилаи пулакӣ дар ҳисоб сабт мекунем.|We agree the number and scope of revision rounds before paid work begins.'],
   ['Кто готовит тексты и фото?|Матн ва аксҳоро кӣ омода мекунад?|Who prepares copy and photos?','Можем использовать ваши материалы или отдельно согласовать помощь с контентом.|Маводи шуморо истифода мебарем ё кумак бо муҳтаворо алоҳида мувофиқа мекунем.|We can use your materials or agree on content support separately.'],
   ['Что с доменом и хостингом?|Домен ва хостинг чӣ гунаанд?|What about the domain and hosting?','Поможем подобрать и подключить. Расходы на домен, хостинг и сторонние сервисы согласуем отдельно.|Дар интихоб ва пайвасткунӣ кумак мекунем. Хароҷоти домен, хостинг ва хизматҳои дигарро алоҳида мувофиқа мекунем.|We help you choose and connect them. Domain, hosting and third-party costs are agreed separately.'],
   ['Кому достанутся код и доступы?|Код ва дастрасӣ ба кӣ дода мешаванд?|Who gets the code and access?','Передачу исходников, доступов и прав оговариваем в смете до оплаты. Условия сторонних сервисов и материалов действуют отдельно.|Супоридани код, дастрасӣ ва ҳуқуқҳоро пеш аз пардохт мувофиқа мекунем. Шартҳои хизматҳо ва маводи беруна алоҳида амал мекунанд.|We agree on source code, access and rights before payment. Third-party terms apply separately.'],
-  ['Когда нужно платить?|Кай бояд пардохт кунам?|When do I pay?','За демо предоплаты нет. Если вам подходит результат, согласуем итоговый объём, стоимость и порядок оплаты.|Барои намуна пешпардохт нест. Агар натиҷа писанд ояд, ҳаҷм, нарх ва тартиби пардохтро мувофиқа мекунем.|There’s no deposit for the demo. If you’re happy with it, we agree on scope, price and payment terms.']
+  ['Когда нужно платить?|Кай бояд пардохт кунам?|When do I pay?','Первый разговор бесплатный. Размер предоплаты согласуем вместе с объёмом работ, стоимостью и сроками. Начинаем работу после согласования и внесения предоплаты.|Суҳбати аввал ройгон аст. Маблағи пешпардохтро ҳамроҳ бо ҳаҷми кор, нарх ва муҳлат мувофиқа мекунем. Пас аз мувофиқа ва пешпардохт ба кор шурӯъ мекунем.|The first conversation is free. We agree on the deposit amount along with the scope, price and timeline. Work begins after approval and receipt of the deposit.']
 ];
 function showTrust() {
-  $('#compare').innerHTML = comparison.map(([title, ...items]) =>
+  $('#compare').innerHTML = workSteps.map(([title, ...items]) =>
     '<article class="panel"><h3>' + t(title) + '</h3>' + list(items) + '</article>'
   ).join('');
   $('#people').innerHTML = team.map(([initials, title, desc], index) => {
@@ -374,8 +372,7 @@ function translate() {
   stepGroup.setAttribute('aria-label', tr('work'));
   syncShowcase();
   $('.menu').setAttribute('aria-label', t('Меню|Меню|Menu'));
-  $('#demo').href = $('.quick').href = wa(tr('want'));
-  $('#socialWA').href = wa(t('Здравствуйте! Хочу обсудить сайт.|Салом! Мехоҳам сомонаро муҳокима кунам.|Hello! I’d like to discuss a website.'));
+  $('#demo').href = $('.quick').href = $('#socialWA').href = wa(tr('want'));
   showProjects();
   showTrust();
   showPricing();

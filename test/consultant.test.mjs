@@ -73,6 +73,7 @@ test('uses bounded AI output when available and explicit FAQ when unavailable', 
   const env = envWithDb(database(t));
   env.AI = {run:async (model, config) => {
     assert.equal(model,'@cf/qwen/qwen3.8-27b');
+    assert.match(config.messages[0].content,/Only the first conversation is free.*agreed deposit/);
     assert.equal(config.messages[1].role,'user');
     assert.equal(config.store,false);
     return {choices:[{message:{content:'For a quote, tell us about your project.'}}]};
@@ -82,6 +83,24 @@ test('uses bounded AI output when available and explicit FAQ when unavailable', 
   assert.equal(payload.lang,'en');
   env.AI.run = async () => { throw Error('quota'); };
   assert.equal((await (await chat({env,request:request(body)})).json()).mode,'faq');
+});
+test('answers project terms consistently in all languages without model guesses', async t => {
+  let modelCalls = 0;
+  const env = {...envWithDb(database(t)), AI:{run:() => { modelCalls++; }}};
+  const cases = [
+    ['ru','Можно бесплатное демо за 24–48 часов?',/первый разговор бесплатный.*предоплат/i],
+    ['tg','Пешпардохт лозим аст?',/суҳбати аввал ройгон.*пешпардохт/i],
+    ['en','When do I pay the deposit?',/first conversation is free.*deposit/i]
+  ];
+  for (const [lang, question, expected] of cases) {
+    const payload = await (await chat({env,request:request(chatMessage(question))})).json();
+    assert.equal(payload.mode,'faq');
+    assert.equal(payload.lang,lang);
+    assert.equal(payload.topic,'terms');
+    assert.match(payload.text,expected);
+    assert.doesNotMatch(payload.text,/24|48|demo|демо/i);
+  }
+  assert.equal(modelCalls,0);
 });
 test('rejects spam challenge and saves once with stable request ID', async t => {
   const DB = database(t), tasks = [];

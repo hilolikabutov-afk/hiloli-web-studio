@@ -1,4 +1,4 @@
-import {classify, detectLanguage, pick, services, topics} from './knowledge.mjs';
+import {classify, detectLanguage, pick, services, topics} from './knowledge.mjs?v=terms1';
 import {strings} from './strings.mjs';
 import {mountLead} from './lead.mjs';
 
