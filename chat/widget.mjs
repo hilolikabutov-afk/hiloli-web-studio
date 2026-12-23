@@ -1,6 +1,6 @@
-import {classify, detectLanguage, pick, services, topics} from './knowledge.mjs?v=terms1';
+import {classify, detectLanguage, pick, services, topics} from './knowledge.mjs?v=offers1';
 import {strings} from './strings.mjs';
-import {mountLead} from './lead.mjs';
+import {mountLead} from './lead.mjs?v=offers1';
 
 const historyKey = 'somon-consult-history-v1';
 const langKey = 'somon-consult-lang';
@@ -130,7 +130,7 @@ export function mount(launcher) {
     $('[data-lead]').textContent = tr('lead') + (recommendation ? ' · ' + pick(services[recommendation],lang()) : '');
     shortcuts.querySelector('summary').textContent = tr('actions');
     $('.sd-actions').replaceChildren(...[
-      ['site','🌐'],['bot','🤖'],['app','📱'],['redesign','🛠'],['price','💰'],['portfolio','💼'],['human','👨‍💻']
+      ['site','🌐'],['bot','🤖'],['assistant','✦'],['app','📱'],['redesign','🛠'],['price','💰'],['portfolio','💼'],['human','👨‍💻']
     ].map(([key,icon]) => shortcut(key,icon)));
     input.setAttribute('aria-label',tr('question'));
     input.placeholder = tr('question');

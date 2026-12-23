@@ -240,6 +240,14 @@ li:before{content:'✓';color:var(--accent);font-weight:bold}
 .quote-actions{display:flex;flex-wrap:wrap;gap:10px}
 .quote-actions .btn{flex:1 1 210px}
 .quote-actions .hot span{color:inherit}
+.service-offers{margin-top:clamp(32px,5vw,56px)}
+.service-offers .grid{margin-top:18px}
+.service-offer{display:flex;flex-direction:column}
+.service-offer h4{margin:0;font-size:clamp(20px,2.2vw,28px);line-height:1.15;letter-spacing:-.035em}
+.service-offer strong{margin-top:10px;color:var(--accent);font-size:clamp(19px,2vw,26px)}
+.service-offer p{margin:10px 0 18px}
+.service-offer .quote-actions{margin-top:auto}
+.service-offer .quote-actions .btn{flex-basis:110px;min-height:44px;padding:10px 12px}
 #care h2{max-width:19ch}
 .care-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin:28px 0 24px}
 .care-billing{display:flex;min-width:0;margin:0;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
@@ -262,6 +270,7 @@ li:before{content:'✓';color:var(--accent);font-weight:bold}
 .care-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .care-links .btn{flex:1 1 auto;min-height:44px;padding:10px 12px;font-size:14px}
 .care-links svg{width:17px;height:17px}
+.care-terms{max-width:78ch;margin-top:18px;font-size:14px}
 .care-comparison{margin-top:24px;padding:0 clamp(10px,2.4vw,26px);border:1px solid var(--line);border-radius:20px;background:var(--glass)}
 .care-comparison summary{min-height:56px;padding:12px 0}
 .care-table{width:100%;margin-bottom:16px;table-layout:fixed;border-collapse:collapse;font-size:clamp(11px,1.5vw,15px)}
@@ -275,7 +284,6 @@ li:before{content:'✓';color:var(--accent);font-weight:bold}
 .role:nth-child(2) .portrait{background:linear-gradient(135deg,#56518c,#1b1931)}
 .role p,.panel p{font-size:16px}
 #messages img{display:block;max-width:100%;border-radius:14px}
-#messages .textlink{align-self:center;justify-self:end}
 details{border-top:1px solid var(--line)}
 summary{font-size:clamp(18px,1.55vw,24px);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;letter-spacing:-.025em;font-weight:500}
 summary::-webkit-details-marker{display:none}
@@ -341,7 +349,6 @@ footer .brand{color:var(--fg)}
  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
  .trust>div,.trust>div:first-child{justify-content:flex-start}
  .grid{grid-template-columns:minmax(0,1fr)}
- #messages .textlink{justify-self:start}
  .quick{display:flex;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:16px;min-height:50px;width:50px;padding:0;z-index:5}
  .quick svg{width:24px;height:24px}
  .quick.hide{display:none}

@@ -36,6 +36,7 @@ const copy = {
   skip:'К содержанию|Ба муҳтаво|Skip to content',
   work:'Проекты|Лоиҳаҳо|Projects',
   pricing:'Тарифы|Нархҳо|Pricing',
+  moreServices:'Дополнительные услуги|Хизматҳои иловагӣ|Additional services',
   careNav:'Обслуживание|Нигоҳдорӣ|Website care',
   careLabel:'SOMON CARE — Обслуживание сайтов|SOMON CARE — Нигоҳдории сомонаҳо|SOMON CARE — Website maintenance',
   careTitle:'Мы заботимся о вашем сайте. Вы развиваете бизнес.|Мо ба сомонаи шумо нигоҳубин мекунем. Шумо тиҷоратро рушд медиҳед.|We look after your website. You grow your business.',
@@ -43,6 +44,7 @@ const copy = {
   careMonthly:'Ежемесячно|Моҳона|Monthly',
   careYearly:'Ежегодно|Солона|Yearly',
   careSaving:'2 месяца в подарок при оплате за год|Ҳангоми пардохти солона 2 моҳ ройгон|2 months free with yearly billing',
+  careTerms:'Неиспользованные часы не переносятся на следующий месяц. Разработка новых функций, редизайн, домен и хостинг оплачиваются отдельно. Дополнительные работы выполняются после согласования стоимости.|Соатҳои истифоданашуда ба моҳи оянда намегузаранд. Таҳияи имконоти нав, навсозии тарҳ, домен ва хостинг алоҳида пардохт мешаванд. Корҳои иловагӣ пас аз мувофиқаи нарх анҷом дода мешаванд.|Unused hours do not carry over to the next month. New features, redesigns, domains and hosting are billed separately. We agree on the price before starting any additional work.',
   careMonth:'за месяц|дар як моҳ|per month',
   careYear:'за год|дар як сол|per year',
   careRecommended:'Рекомендуем|Тавсия медиҳем|Recommended',
@@ -57,7 +59,7 @@ const copy = {
   kicker:'Независимая веб-студия • Душанбе|Веб-студияи мустақил • Душанбе|Independent web studio • Dushanbe',
   headline:'Сайты, которые|Сомона барои|Websites that',
   accent:'продают.|фурӯш.|sell.',
-  intro:'Первый разговор бесплатный. Обсудим задачу, сроки и стоимость. К работе приступим после согласования и предоплаты.|Суҳбати аввал ройгон аст. Вазифа, муҳлат ва нархро муҳокима мекунем. Пас аз мувофиқа ва пешпардохт ба кор шурӯъ мекунем.|The first conversation is free. We’ll discuss your brief, timeline and budget. Work starts once we agree on the project and receive a deposit.',
+  intro:'Создаём современные сайты и интернет-магазины для бизнеса в Таджикистане и за его пределами. От первой идеи до запуска и дальнейшей поддержки — всё в одной студии.|Барои тиҷорат дар Тоҷикистон ва берун аз он сомонаҳои муосир ва мағозаҳои онлайн месозем. Аз идеяи аввал то нашр ва дастгирии минбаъда — ҳама дар як студия.|We build modern websites and online stores for businesses in Tajikistan and beyond. From the first idea through launch and ongoing support, one studio handles it all.',
   see:'Смотреть работы|Дидани корҳо|View our work',
   live:'живых проектов|лоиҳаи фаъол|live projects',
   price:'от 800 TJS|аз 800 TJS|From 800 TJS',
@@ -295,6 +297,27 @@ function updateQuote() {
   $('#quoteTelegram').href = tg(message);
 }
 
+const serviceOffers = [
+  [1000, 'Telegram-боты|Ботҳои Telegram|Telegram bots',
+    'Принимают заявки, отвечают на частые вопросы и помогают обрабатывать обращения в Telegram.|Дар Telegram дархостҳоро қабул мекунанд, ба саволҳои маъмул ҷавоб медиҳанд ва дар коркарди муроҷиатҳо кумак мекунанд.|Collect enquiries, answer common questions and help you manage requests in Telegram.'],
+  [1500, 'AI-ассистенты|Ёварони зеҳни сунъӣ|AI assistants',
+    'Отвечают на вопросы по материалам вашей компании и помогают клиентам найти нужную информацию.|Дар асоси маводи ширкати шумо ба саволҳо ҷавоб медиҳанд ва ба муштариён дар ёфтани маълумоти зарурӣ кумак мекунанд.|Answer questions using your company’s materials and help customers find the information they need.']
+];
+
+function showServiceOffers() {
+  $('#service-offers').innerHTML = serviceOffers.map(([price, label, description]) => {
+    const name = t(label);
+    const startingPrice = t('От|Аз|From') + ' ' + money(price);
+    const message = [
+      t('Здравствуйте! Хочу обсудить услугу.|Салом! Мехоҳам хизматро муҳокима кунам.|Hello! I’d like to discuss a service.'),
+      name + ' · ' + startingPrice
+    ].join('\n');
+    return '<article class="panel service-offer"><h4>' + name + '</h4><strong>' + startingPrice + '</strong><p>' + t(description) + '</p>' +
+      '<div class="quote-actions"><a class="btn ghost" href="' + wa(message) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a>' +
+      '<a class="btn ghost" href="' + tg(message) + '" target="_blank" rel="noopener">Telegram</a></div></article>';
+  }).join('');
+}
+
 const carePlans = [
   {name:'BASIC', monthly:250, hours:1, additions:['uptime','backup','security']},
   {name:'BUSINESS', monthly:500, hours:3, additions:['analytics'], recommended:true},
@@ -404,29 +427,25 @@ function showTrust() {
   }).join('');
   const messages = $('#messages');
   messages.replaceChildren();
-  if (studio.reviews.length) {
-    for (const review of studio.reviews) {
-      const card = document.createElement('article');
-      card.className = 'panel';
-      const author = document.createElement('h3');
-      author.textContent = review.author;
-      card.append(author);
-      if (review.image) {
-        const image = document.createElement('img');
-        image.src = review.image;
-        image.alt = review.text || tr('reviews');
-        image.loading = 'lazy';
-        card.append(image);
-      } else {
-        const quote = document.createElement('p');
-        quote.textContent = review.text;
-        card.append(quote);
-      }
-      messages.append(card);
+  $('#reviews').hidden = !studio.reviews.length;
+  for (const review of studio.reviews) {
+    const card = document.createElement('article');
+    card.className = 'panel';
+    const author = document.createElement('h3');
+    author.textContent = review.author;
+    card.append(author);
+    if (review.image) {
+      const image = document.createElement('img');
+      image.src = review.image;
+      image.alt = review.text || tr('reviews');
+      image.loading = 'lazy';
+      card.append(image);
+    } else {
+      const quote = document.createElement('p');
+      quote.textContent = review.text;
+      card.append(quote);
     }
-  } else {
-    messages.innerHTML = '<p>' + t('Отзывы пока не опубликованы. Работу студии можно оценить по живым сайтам.|Назари муштариён ҳоло нашр нашудааст. Корҳои студияро дар сомонаҳои фаъол бубинед.|Client reviews haven’t been published yet. Explore the live sites to see our work.') +
-      '</p><a class="textlink" href="#work">' + tr('see') + ' →</a>';
+    messages.append(card);
   }
   const opened = all('#questions details').map(item => item.open);
   $('#questions').innerHTML = faq.map(([question, answer], index) =>
@@ -466,6 +485,7 @@ function translate() {
   showProjects();
   showTrust();
   showPricing();
+  showServiceOffers();
   showCare();
   updateFormStatus();
 }

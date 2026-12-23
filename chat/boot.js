@@ -24,7 +24,7 @@
     });
     document.head.append(stylesheet);
     try {
-      const [module] = await Promise.all([import('./widget.mjs?v=terms1'), styled]);
+      const [module] = await Promise.all([import('./widget.mjs?v=offers1'), styled]);
       widget = module.mount(launcher);
       status.textContent = '';
       widget.toggle();

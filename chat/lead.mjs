@@ -1,4 +1,4 @@
-import {services, pick} from './knowledge.mjs';
+import {services, pick} from './knowledge.mjs?v=offers1';
 import {strings} from './strings.mjs';
 
 let turnstileScript;

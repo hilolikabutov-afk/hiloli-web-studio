@@ -55,6 +55,7 @@ test('supports auto and manual RU, TJ and EN and denies spoofed roles', () => {
 });
 test('validates contacts, consent, honeypot and optional lead fields', () => {
   assert.equal(leadInput(input()).budget,'');
+  assert.equal(leadInput({...input(),service:'assistant'}).service,'assistant');
   assert.equal(leadInput({...input(),contact:'+992 94 266 65 55'}).service,'site');
   for (const value of [{consent:false},{website:'spam'},{service:'toString'},{contact:'abc'}]) {
     assert.throws(() => leadInput({...input(),...value}),{status:400});
@@ -74,6 +75,8 @@ test('uses bounded AI output when available and explicit FAQ when unavailable', 
   env.AI = {run:async (model, config) => {
     assert.equal(model,'@cf/qwen/qwen3.8-27b');
     assert.match(config.messages[0].content,/Only the first conversation is free.*agreed deposit/);
+    assert.match(config.messages[0].content,/Telegram-бота — от 1 000 TJS/);
+    assert.match(config.messages[0].content,/AI-ассистента — от 1 500 TJS/);
     assert.equal(config.messages[1].role,'user');
     assert.equal(config.store,false);
     return {choices:[{message:{content:'For a quote, tell us about your project.'}}]};
@@ -83,6 +86,20 @@ test('uses bounded AI output when available and explicit FAQ when unavailable', 
   assert.equal(payload.lang,'en');
   env.AI.run = async () => { throw Error('quota'); };
   assert.equal((await (await chat({env,request:request(body)})).json()).mode,'faq');
+});
+test('returns the advertised bot and assistant prices without redirecting web development questions', async () => {
+  const cases = [
+    ['Сколько стоит Telegram-бот?', 'bot', /1 000 TJS/],
+    ['Нархи ёвари зеҳни сунъӣ чанд аст?', 'assistant', /1 500 TJS/],
+    ['How much is an AI assistant?', 'assistant', /1,500 TJS/],
+    ['Сколько стоит разработка сайта?', 'price', /800 TJS/]
+  ];
+  for (const [question, topic, price] of cases) {
+    const response = await chat({env:{},request:request(chatMessage(question))});
+    const payload = await response.json();
+    assert.equal(payload.topic,topic);
+    assert.match(payload.text,price);
+  }
 });
 test('answers project terms consistently in all languages without model guesses', async t => {
   let modelCalls = 0;

@@ -31,10 +31,10 @@
       }
     </script>
     <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css?v=care1">
-    <script defer src="app.js?v=care1"></script>
+    <link rel="stylesheet" href="style.css?v=offers1">
+    <script defer src="app.js?v=offers1"></script>
     <script defer src="assets/hero-chrome.js?v=1"></script>
-    <script defer src="chat/boot.js?v=terms1"></script>
+    <script defer src="chat/boot.js?v=offers1"></script>
   </head>
   <body>
     <a class="skip" href="#main" data-t="skip">К содержанию</a>
@@ -73,7 +73,7 @@
           <div class="copy">
             <div class="label" data-t="kicker">Независимая веб-студия • Душанбе</div>
             <h1><span data-t="headline">Сайты, которые</span> <em data-t="accent">продают.</em></h1>
-            <p data-t="intro">Первый разговор бесплатный. Обсудим задачу, сроки и стоимость. К работе приступим после согласования и предоплаты.</p>
+            <p data-t="intro">Создаём современные сайты и интернет-магазины для бизнеса в Таджикистане и за его пределами. От первой идеи до запуска и дальнейшей поддержки — всё в одной студии.</p>
             <div class="actions">
               <a class="btn hot" id="demo" href="https://wa.me/992942666555" target="_blank" rel="noopener"><span class="demo-light" aria-hidden="true"></span><svg aria-hidden="true"><use href="#chat"/></svg><span data-t="discuss">Обсудить проект</span></a>
               <a class="btn ghost" href="#work"><span data-t="see">Смотреть работы</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -130,6 +130,10 @@
             <a class="btn ghost" id="quoteTelegram" target="_blank" rel="noopener" data-t="quoteTg">Отправить расчёт в Telegram</a>
           </div></div>
         </div>
+        <section id="services" class="service-offers" aria-labelledby="services-title">
+          <h3 id="services-title" data-t="moreServices">Дополнительные услуги</h3>
+          <div class="grid" id="service-offers"></div>
+        </section>
       </section>
       <section class="wrap block" id="care" aria-labelledby="care-title">
         <div class="label" data-t="careLabel">SOMON CARE — Обслуживание сайтов</div>
@@ -143,6 +147,7 @@
           <span class="care-saving" id="care-saving" data-t="careSaving">2 месяца в подарок при оплате за год</span>
         </div>
         <div class="care-plans" id="care-plans"></div>
+        <p class="care-terms" data-t="careTerms">Неиспользованные часы не переносятся на следующий месяц. Разработка новых функций, редизайн, домен и хостинг оплачиваются отдельно. Дополнительные работы выполняются после согласования стоимости.</p>
         <details class="care-comparison">
           <summary data-t="careCompare">Сравнить тарифы</summary>
           <div id="care-table"></div>
@@ -154,7 +159,7 @@
         <p data-t="direct">Работаем онлайн по всему миру. От первой идеи до запуска вы общаетесь напрямую с теми, кто делает сайт.</p>
         <div class="grid" id="people"></div>
       </section>
-      <section class="wrap block" id="reviews">
+      <section class="wrap block" id="reviews" hidden>
         <div class="label" data-t="reviews">Отзывы</div>
         <div id="messages" class="grid"></div>
       </section>
