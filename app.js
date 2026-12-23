@@ -36,6 +36,18 @@ const copy = {
   skip:'К содержанию|Ба муҳтаво|Skip to content',
   work:'Проекты|Лоиҳаҳо|Projects',
   pricing:'Тарифы|Нархҳо|Pricing',
+  careNav:'Обслуживание|Нигоҳдорӣ|Website care',
+  careLabel:'SOMON CARE — Обслуживание сайтов|SOMON CARE — Нигоҳдории сомонаҳо|SOMON CARE — Website maintenance',
+  careTitle:'Мы заботимся о вашем сайте. Вы развиваете бизнес.|Мо ба сомонаи шумо нигоҳубин мекунем. Шумо тиҷоратро рушд медиҳед.|We look after your website. You grow your business.',
+  carePeriod:'Период оплаты|Давраи пардохт|Billing period',
+  careMonthly:'Ежемесячно|Моҳона|Monthly',
+  careYearly:'Ежегодно|Солона|Yearly',
+  careSaving:'2 месяца в подарок при оплате за год|Ҳангоми пардохти солона 2 моҳ ройгон|2 months free with yearly billing',
+  careMonth:'за месяц|дар як моҳ|per month',
+  careYear:'за год|дар як сол|per year',
+  careRecommended:'Рекомендуем|Тавсия медиҳем|Recommended',
+  careCompare:'Сравнить тарифы|Муқоисаи тарифҳо|Compare plans',
+  careConnect:'Подключить тариф|Пайваст кардани тариф|Choose plan',
   about:'О нас|Дар бораи мо|About',
   contact:'Контакты|Тамос|Contact',
   dark:'Тёмная|Торик|Dark',
@@ -283,6 +295,84 @@ function updateQuote() {
   $('#quoteTelegram').href = tg(message);
 }
 
+const carePlans = [
+  {name:'BASIC', monthly:250, hours:1, additions:['uptime','backup','security']},
+  {name:'BUSINESS', monthly:500, hours:3, additions:['analytics'], recommended:true},
+  {name:'PREMIUM', monthly:1000, hours:6, additions:['seo','priority']}
+];
+const careServices = {
+  uptime:'Мониторинг доступности|Назорати дастрасии сомона|Uptime monitoring',
+  backup:'Резервное копирование|Нусхабардории эҳтиётӣ|Backups',
+  security:'Обновления безопасности|Навсозиҳои амниятӣ|Security updates',
+  analytics:'Ежемесячный отчёт по аналитике|Ҳисоботи ҳармоҳаи таҳлилӣ|Monthly analytics report',
+  seo:'Базовая SEO-оптимизация|Беҳсозии асосии SEO|Basic SEO optimisation',
+  priority:'Приоритетная поддержка|Дастгирии афзалиятнок|Priority support'
+};
+const careContent = {
+  1:'1 час изменений контента|1 соат барои тағйири муҳтаво|1 hour of content updates',
+  3:'3 часа изменений контента вместо 1|3 соати тағйири муҳтаво ба ҷойи 1 соат|3 hours of content updates instead of 1',
+  6:'6 часов изменений контента вместо 3|6 соати тағйири муҳтаво ба ҷойи 3 соат|6 hours of content updates instead of 3'
+};
+const careBilling = $('#care-billing');
+const careGrid = $('#care-plans');
+const careTable = $('#care-table');
+
+function showCare() {
+  careGrid.innerHTML = carePlans.map(({name, hours, additions, recommended}, index) => {
+    const features = additions.map(key => careServices[key]);
+    if (index) {
+      const includes = 'Все услуги {plan}|Ҳамаи хизматҳои {plan}|All services from {plan}';
+      features.unshift(includes.replaceAll('{plan}', carePlans[index - 1].name), careContent[hours]);
+    } else {
+      features.push(careContent[hours]);
+    }
+    const badge = recommended ? '<span class="care-badge">' + tr('careRecommended') + '</span>' : '';
+    const connect = tr('careConnect');
+    return '<article class="panel care-card' + (recommended ? ' care-featured' : '') + '">' +
+      '<div class="care-card-head"><h3>' + name + '</h3>' + badge + '</div>' +
+      '<div class="care-price"><strong></strong><span></span><s hidden></s></div>' + list(features) +
+      '<div class="care-links"><a class="btn ' + (recommended ? 'hot' : 'ghost') + '" target="_blank" rel="noopener" aria-label="' + connect + ' ' + name + ' — WhatsApp">' +
+      '<svg aria-hidden="true"><use href="#chat"/></svg>' + connect + '</a>' +
+      '<a class="btn ghost" target="_blank" rel="noopener" aria-label="Telegram — ' + connect + ' ' + name + '">Telegram</a></div></article>';
+  }).join('');
+
+  const included = t('Включено|Дохил аст|Included');
+  const excluded = t('Не входит|Дохил нест|Not included');
+  const heading = t('Услуга|Хизмат|Service');
+  const hoursLabel = 'Изменения контента в месяц|Тағйири муҳтаво дар як моҳ|Content updates per month';
+  const features = ['uptime','backup','security','hours','analytics','seo','priority'];
+  const rows = features.map(key => {
+    const from = carePlans.findIndex(({additions}) => additions.includes(key));
+    const cells = carePlans.map(({hours}, index) => key === 'hours' ? hours + ' ' + t('ч.|соат|h') :
+      index >= from ? '<span class="care-mark" aria-label="' + included + '" role="img">✓</span>' :
+      '<span aria-label="' + excluded + '" role="img">—</span>');
+    return '<tr><th scope="row">' + t(careServices[key] ?? hoursLabel) + '</th>' + cells.map(value => '<td>' + value + '</td>').join('') + '</tr>';
+  }).join('');
+  careTable.innerHTML = '<table class="care-table"><thead><tr><th scope="col">' + heading + '</th>' +
+    carePlans.map(({name}) => '<th scope="col">' + name + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
+  updateCare();
+}
+
+function updateCare() {
+  const yearly = careBilling.querySelector(':checked').value === 'year';
+  const period = tr(yearly ? 'careYear' : 'careMonth');
+  carePlans.forEach(({name, monthly}, index) => {
+    const card = careGrid.children[index];
+    const total = money(monthly * (yearly ? 10 : 1));
+    const price = card.querySelector('.care-price');
+    price.querySelector('strong').textContent = total;
+    price.querySelector('span').textContent = period;
+    const previous = price.querySelector('s');
+    previous.hidden = !yearly;
+    if (yearly) previous.textContent = money(monthly * 12);
+    const message = t('Здравствуйте! Хочу подключить обслуживание сайта.|Салом! Мехоҳам нигоҳдории сомонаро пайваст кунам.|Hello! I’d like to sign up for website maintenance.') +
+      '\nSOMON CARE — ' + name + '\n' + total + ' ' + period;
+    const [whatsapp, telegram] = card.querySelectorAll('.care-links a');
+    whatsapp.href = wa(message);
+    telegram.href = tg(message);
+  });
+}
+
 const workSteps = [
   ['Первый разговор|Суҳбати аввал|First conversation',
    'Бесплатно обсудим задачу, функции и бюджет|Вазифа, имконот ва буҷетро ройгон муҳокима мекунем|Discuss your goals, features and budget for free',
@@ -376,6 +466,7 @@ function translate() {
   showProjects();
   showTrust();
   showPricing();
+  showCare();
   updateFormStatus();
 }
 
@@ -457,7 +548,7 @@ $('.keys').innerHTML = keyRows.map(row => '<div>' + row.split(' ').map(key => {
   return '<span' + size + '>' + (key === 'space' ? '' : key) + '</span>';
 }).join('') + '</div>').join('');
 
-const hoverCards = '.project, .plan, #compare .panel, #people .role';
+const hoverCards = '.project, .plan, .care-card, #compare .panel, #people .role';
 const main = $('#main');
 main.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse') return;
@@ -488,6 +579,7 @@ $('#plans').addEventListener('change', event => {
   plan = Number(event.target.value);
   updateQuote();
 });
+careBilling.addEventListener('change', updateCare);
 $('#extras').addEventListener('change', event => {
   const index = Number(event.target.value);
   if (event.target.checked) extras.add(index);

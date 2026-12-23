@@ -31,8 +31,8 @@
       }
     </script>
     <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css?v=chrome6">
-    <script defer src="app.js?v=terms1"></script>
+    <link rel="stylesheet" href="style.css?v=care1">
+    <script defer src="app.js?v=care1"></script>
     <script defer src="assets/hero-chrome.js?v=1"></script>
     <script defer src="chat/boot.js?v=terms1"></script>
   </head>
@@ -52,6 +52,7 @@
         <nav id="nav">
           <a href="#work" data-t="work">Проекты</a>
           <a href="#pricing" data-t="pricing">Тарифы</a>
+          <a href="#care" data-t="careNav">Обслуживание</a>
           <a href="#about" data-t="about">О нас</a>
           <a href="#faq">FAQ</a>
           <a href="#contact" data-t="contact">Контакты</a>
@@ -129,6 +130,23 @@
             <a class="btn ghost" id="quoteTelegram" target="_blank" rel="noopener" data-t="quoteTg">Отправить расчёт в Telegram</a>
           </div></div>
         </div>
+      </section>
+      <section class="wrap block" id="care" aria-labelledby="care-title">
+        <div class="label" data-t="careLabel">SOMON CARE — Обслуживание сайтов</div>
+        <h2 id="care-title" data-t="careTitle">Мы заботимся о вашем сайте. Вы развиваете бизнес.</h2>
+        <div class="care-controls">
+          <fieldset class="care-billing" id="care-billing" aria-describedby="care-saving">
+            <legend class="care-visually-hidden" data-t="carePeriod">Период оплаты</legend>
+            <label><input type="radio" name="care-cycle" value="month" checked><span data-t="careMonthly">Ежемесячно</span></label>
+            <label><input type="radio" name="care-cycle" value="year"><span data-t="careYearly">Ежегодно</span></label>
+          </fieldset>
+          <span class="care-saving" id="care-saving" data-t="careSaving">2 месяца в подарок при оплате за год</span>
+        </div>
+        <div class="care-plans" id="care-plans"></div>
+        <details class="care-comparison">
+          <summary data-t="careCompare">Сравнить тарифы</summary>
+          <div id="care-table"></div>
+        </details>
       </section>
       <section class="wrap block" id="about">
         <div class="label" data-t="about">О нас</div>
