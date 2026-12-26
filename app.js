@@ -57,8 +57,8 @@ const copy = {
   auto:'Авто|Худкор|Auto',
   discuss:'Обсудить проект|Муҳокимаи лоиҳа|Discuss a project',
   kicker:'Независимая веб-студия • Душанбе|Веб-студияи мустақил • Душанбе|Independent web studio • Dushanbe',
-  headline:'Сайты, которые|Сомона барои|Websites that',
-  accent:'продают.|фурӯш.|sell.',
+  headline:'Создаём сайты|Сомона месозем|We build websites',
+  accent:'для бизнеса.|барои тиҷорат.|for businesses.',
   intro:'Создаём современные сайты и интернет-магазины для бизнеса в Таджикистане и за его пределами. От первой идеи до запуска и дальнейшей поддержки — всё в одной студии.|Барои тиҷорат дар Тоҷикистон ва берун аз он сомонаҳои муосир ва мағозаҳои онлайн месозем. Аз идеяи аввал то нашр ва дастгирии минбаъда — ҳама дар як студия.|We build modern websites and online stores for businesses in Tajikistan and beyond. From the first idea through launch and ongoing support, one studio handles it all.',
   see:'Смотреть работы|Дидани корҳо|View our work',
   live:'живых проектов|лоиҳаи фаъол|live projects',
@@ -69,6 +69,14 @@ const copy = {
   languages:'языки общения|забони муошират|languages spoken',
   portfolio:'Портфолио|Портфолио|Portfolio',
   selected:'Избранные проекты|Лоиҳаҳои интихобӣ|Selected work',
+  serviceLabel:'Услуги студии|Хизматҳои студия|Studio services',
+  serviceTitle:'Разработка и поддержка сайтов|Таҳия ва дастгирии сомонаҳо|Website development and support',
+  serviceBusiness:'Создание сайтов для бизнеса|Сохтани сомона барои тиҷорат|Website development for businesses',
+  serviceLanding:'Разработка лендингов|Таҳияи саҳифаи фурӯш|Landing page development',
+  serviceCorporate:'Создание корпоративных сайтов|Сохтани сомонаи ширкат|Corporate website development',
+  serviceRedesign:'Редизайн сайтов|Навсозии тарҳи сомона|Website redesign',
+  serviceMaintenance:'Доработка и обслуживание сайтов|Такмил ва нигоҳдории сомонаҳо|Website fixes and maintenance',
+  serviceBot:'Разработка Telegram-ботов|Таҳияи ботҳои Telegram|Telegram bot development',
   approach:'Наш подход|Равиши мо|Our approach',
   processTitle:'Как мы работаем|Чӣ тавр кор мекунем|How we work',
   choose:'Сколько стоит сайт?|Сомона чанд пул аст?|How much does a website cost?',
@@ -107,7 +115,7 @@ const projects=[
  {name:'AURUM JEWELS',host:'hiloli-uvelir',img:'aurum',color:'#e8b56d'},
  {name:'Шириниҳои Шафоат',host:'hiloli-fabric',img:'fabric',color:'#e58da5'},
  {name:'MERVE',host:'hiloli-resto',img:'merve',color:'#e7ac59'},
- {name:'DentaNur',host:'hiloli-denta-demo',img:'denta',extension:'png',color:'#65ceff'},
+ {name:'DentaNur',host:'hiloli-denta-demo',img:'denta',desktop:'denta-preview.jpg',color:'#65ceff'},
  {name:'Аромат Coffee',url:'https://coffee-luxe.netlify.app/',img:'coffee-luxe',color:'#b67f52'},
  {name:'SCISSORS',url:'https://barber-shoptj.netlify.app/',img:'barber',color:'#c7a44c'}];
 
@@ -123,7 +131,8 @@ const cases = [
 ];
 
 const projectURL = project => project.url ?? 'https://' + project.host + '.netlify.app/';
-const desktopImage = project => 'assets/' + project.img + (project.img === 'denta' ? '.png' : '.webp');
+const desktopImage = project => 'assets/' + (project.desktop ?? project.img + '.webp');
+const projectAlt = project => t('Превью сайта|Намуди сомона|Website preview') + ' ' + project.name;
 
 const showcaseColors = {
   velora: ['#c7a1ff', '#97b5ff'],
@@ -216,7 +225,7 @@ async function displaySlide(index) {
   const project = projects[requested];
   const image = new Image();
   image.src = desktopImage(project);
-  image.alt = project.name;
+  image.alt = projectAlt(project);
   try {
     await image.decode();
   } catch {
@@ -247,7 +256,7 @@ function showProjects() {
     const example = t('Здравствуйте! Хочу сайт в стиле проекта|Салом! Бо сабки ин лоиҳа сомона мехоҳам|Hi! I’d like a website inspired by') + ' ' + project.name + '.';
     const url = projectURL(project);
     return '<article class="project"><a class="preview" href="' + url + '" target="_blank" rel="noopener" style="--tint:' + project.color + '">' +
-      '<img class="desktop" loading="lazy" decoding="async" src="' + desktopImage(project) + '" alt="' + project.name + '">' +
+      '<img class="desktop" loading="lazy" decoding="async" src="' + desktopImage(project) + '" alt="' + projectAlt(project) + '">' +
       '<img class="mobile" loading="lazy" decoding="async" src="assets/' + project.img + '-mobile.webp" alt="">' +
       '</a><section><small>' + t('Концепт|Намуна|Concept') + ' · ' + t(niches[category]) + '</small><h3>' + project.name + '</h3>' +
       '<details class="project-details"><summary>' + t('Подробнее|Муфассал|Details') + '</summary><dl>' +
@@ -476,6 +485,8 @@ function translate() {
   $('#lang').value = lang;
   $('#locale').textContent = lang === 'tg' ? 'TJ' : lang.toUpperCase();
   all('[data-t]').forEach(node => { node.textContent = tr(node.dataset.t); });
+  all('[data-service]').forEach(link => { link.href = (lang === 'ru' ? '' : '/' + lang) + '/services/' + link.dataset.service + '/'; });
+  slideScreen.lastElementChild.alt = projectAlt(projects[slide]);
   $('#prev').setAttribute('aria-label', tr('prev'));
   $('#next').setAttribute('aria-label', tr('next'));
   stepGroup.setAttribute('aria-label', tr('work'));

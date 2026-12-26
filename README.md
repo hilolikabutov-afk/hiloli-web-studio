@@ -19,6 +19,8 @@ npx wrangler pages dev --config wrangler.local.jsonc
 
 `dist` содержит только публичные файлы. `functions/` лежит в корне проекта, вне `dist`. Миграции, секреты и очередь не публикуются как статика.
 
+Сборка формирует `dist/sitemap.xml` из главной и статических страниц услуг на русском (`/services/`), таджикском (`/tg/services/`) и английском (`/en/services/`). Тексты страниц хранятся в `scripts/service-content.mjs`. В `dist` также копируются `robots.txt` и `404.html`, чтобы отсутствующий путь возвращал 404 в Cloudflare Pages. Маршрутизация API чата задана отдельно в `_routes.json`.
+
 ## Cloudflare Pages и D1
 
 1. В **Workers & Pages** откройте существующий Pages-проект с доменом `somondigital.com`. В **Settings → Build → Branch control** проверьте, какая ветка назначена Production. Разрешите Preview для отдельной ветки `chat-preview`. Перед первым тестовым push при необходимости выключите **Enable automatic production branch deployments**. Тесты проводите по адресу ветки `chat-preview.<имя-проекта>.pages.dev`. Имя проекта и адрес ветки сверяйте в Dashboard. [Управление ветками Pages](https://developers.cloudflare.com/pages/configuration/branch-build-controls/)
