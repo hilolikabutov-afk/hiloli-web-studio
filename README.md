@@ -19,7 +19,9 @@ npx wrangler pages dev --config wrangler.local.jsonc
 
 `dist` содержит только публичные файлы. `functions/` лежит в корне проекта, вне `dist`. Миграции, секреты и очередь не публикуются как статика.
 
-Сборка формирует `dist/sitemap.xml` из главной и статических страниц услуг на русском (`/services/`), таджикском (`/tg/services/`) и английском (`/en/services/`). Тексты страниц хранятся в `scripts/service-content.mjs`. В `dist` также копируются `robots.txt` и `404.html`, чтобы отсутствующий путь возвращал 404 в Cloudflare Pages. Маршрутизация API чата задана отдельно в `_routes.json`.
+Сборка формирует 21 страницу: главные `/`, `/tj/`, `/en/` и по шесть страниц услуг в каждом языке. Для локального просмотра откройте собранный `dist` через HTTP или запустите Pages через Wrangler, как описано выше. Главные используют шаблон `index.html` и общий модуль `home-content.mjs`, а тексты услуг находятся в `scripts/service-content.mjs`.
+
+`dist/sitemap.xml` включает только канонические URL. `dist/_redirects` возвращает 301 со старых таджикских адресов `/tg/` и `/tg/services/…/` на `/tj/`. `_routes.json` направляет в Pages Functions только API консультанта. `robots.txt` и `404.html` остаются статическими файлами.
 
 ## Cloudflare Pages и D1
 
